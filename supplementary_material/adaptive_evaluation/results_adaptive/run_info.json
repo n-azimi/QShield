@@ -1,0 +1,45 @@
+{
+ "command": "run_experiments.py --preset followup --datasets CIFAR10",
+ "preset": "followup",
+ "config": {
+  "plan": "followup",
+  "diagnostics": false,
+  "autoattack": false,
+  "square": false,
+  "restarts": 1,
+  "grad_check_n": 0,
+  "grad_check_m": 0,
+  "branch_passes": 0,
+  "prior_draws": 0,
+  "equivalence_n": 0,
+  "n_attack": 500,
+  "eval_passes": 20,
+  "pgd_steps": 100,
+  "eot_list": [
+   10
+  ],
+  "apgd_steps": 100,
+  "apgd_eot": 10,
+  "square_queries": 5000
+ },
+ "datasets": [
+  "CIFAR10"
+ ],
+ "topologies": [
+  "None",
+  "Linear",
+  "Star",
+  "Full"
+ ],
+ "seed": 0,
+ "batch_size": 64,
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "python": "3.12.11",
+ "torch": "2.5.1+cu121",
+ "torchattacks": "3.5.1",
+ "pennylane": "0.42.1",
+ "qshield_commit": "9c4c85b122689edaf42ef1acb8cd398132e4cd69",
+ "started": "2026-11-05 20:50:57",
+ "finished": "2026-11-05 23:00:30"
+}

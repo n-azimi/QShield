@@ -1,0 +1,10 @@
+{
+ "command": "cnn_tenstep_persample.py",
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+ "torch": "2.5.1+cu121",
+ "torchattacks": "3.5.1",
+ "python": "3.12.11",
+ "started": "2026-11-15 15:09:27",
+ "finished": "2026-11-15 15:09:38"
+}

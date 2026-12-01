@@ -1,0 +1,45 @@
+WORST-CASE ROBUST ACCURACY BY CLASS SUBSET (same 500 images per dataset as PAIRED_ANALYSIS.txt)
+95% CIs: paired bootstrap over the images of each subset, 10000 resamples, seed 0. Values in %/pp.
+
+====================================================================================================
+MNIST: 50 class-0 images, 450 other images
+====================================================================================================
+[class0]  RA: CNN=0.00, QS-None-stochastic=41.30, QS-Linear-stochastic=18.80, QS-Star-stochastic=2.70, QS-Full-stochastic=22.00
+  backbone_noiseoff    - CNN  None:  +0.00 [ +0.00, +0.00]  Linear:  +0.00 [ +0.00, +0.00]  Star:  +0.00 [ +0.00, +0.00]  Full: +22.00 [+12.00,+34.00]  mean:  +5.50 [ +3.00, +8.50]
+  fixed_noiseoff       - CNN  None: +42.00 [+28.00,+56.00]  Linear: +18.00 [ +8.00,+30.00]  Star:  +2.00 [ +0.00, +6.00]  Full: +20.00 [+10.00,+32.00]  mean: +20.50 [+14.00,+27.50]
+  stochastic_noiseoff  - CNN  None: +44.50 [+32.10,+58.40]  Linear: +18.00 [ +8.00,+30.00]  Star: +14.00 [ +6.00,+24.00]  Full: +20.00 [+10.00,+32.00]  mean: +24.12 [+16.68,+32.15]
+  stochastic           - CNN  None: +41.30 [+28.50,+54.80]  Linear: +18.80 [ +8.80,+30.20]  Star:  +2.70 [ +0.00, +7.00]  Full: +22.00 [+11.80,+34.00]  mean: +21.20 [+14.77,+28.42]
+[other]  RA: CNN=3.78, QS-None-stochastic=3.19, QS-Linear-stochastic=2.97, QS-Star-stochastic=7.60, QS-Full-stochastic=3.60
+  backbone_noiseoff    - CNN  None:  -0.67 [ -2.89, +1.56]  Linear:  -1.33 [ -3.56, +0.67]  Star:  +4.00 [ +1.33, +6.89]  Full:  -0.44 [ -2.67, +1.78]  mean:  +0.39 [ -1.56, +2.28]
+  fixed_noiseoff       - CNN  None:  -0.89 [ -3.11, +1.33]  Linear:  -1.33 [ -3.56, +0.67]  Star:  +2.89 [ +0.22, +5.78]  Full:  -0.44 [ -2.67, +1.78]  mean:  +0.06 [ -1.94, +1.94]
+  stochastic_noiseoff  - CNN  None:  -0.67 [ -2.89, +1.56]  Linear:  -1.33 [ -3.56, +0.67]  Star:  +2.96 [ +0.22, +5.78]  Full:  -0.22 [ -2.44, +2.00]  mean:  +0.18 [ -1.74, +2.06]
+  stochastic           - CNN  None:  -0.59 [ -2.77, +1.60]  Linear:  -0.81 [ -3.04, +1.38]  Star:  +3.82 [ +1.11, +6.63]  Full:  -0.18 [ -2.31, +1.96]  mean:  +0.56 [ -1.35, +2.41]
+
+====================================================================================================
+OrganAMNIST: 46 class-0 images, 454 other images
+====================================================================================================
+[class0]  RA: CNN=6.52, QS-None-stochastic=0.00, QS-Linear-stochastic=6.52, QS-Star-stochastic=2.17, QS-Full-stochastic=17.93
+  backbone_noiseoff    - CNN  None:  -6.52 [-15.22, +0.00]  Linear:  -6.52 [-15.22, +0.00]  Star:  -6.52 [-15.22, +0.00]  Full:  -6.52 [-15.22, +0.00]  mean:  -6.52 [-15.22, +0.00]
+  fixed_noiseoff       - CNN  None:  -6.52 [-15.22, +0.00]  Linear:  +0.00 [ -8.70, +8.70]  Star:  -4.35 [-10.87, +0.00]  Full:  +8.70 [ +0.00,+19.57]  mean:  -0.54 [ -7.61, +4.89]
+  stochastic_noiseoff  - CNN  None:  -6.52 [-15.22, +0.00]  Linear:  +0.00 [ -8.70, +8.70]  Star:  +1.20 [ -5.33, +7.72]  Full:  +9.13 [ +0.00,+20.00]  mean:  +0.95 [ -5.57, +6.06]
+  stochastic           - CNN  None:  -6.52 [-15.22, +0.00]  Linear:  +0.00 [ -8.70, +8.70]  Star:  -4.35 [-10.87, +0.00]  Full: +11.41 [ +0.76,+22.39]  mean:  +0.14 [ -6.96, +5.95]
+[other]  RA: CNN=26.43, QS-None-stochastic=27.75, QS-Linear-stochastic=27.92, QS-Star-stochastic=36.56, QS-Full-stochastic=29.17
+  backbone_noiseoff    - CNN  None:  +1.10 [ -2.64, +4.63]  Linear:  +1.10 [ -1.98, +4.19]  Star:  +9.91 [ +5.95,+14.10]  Full:  +1.98 [ -1.32, +5.29]  mean:  +3.52 [ +1.04, +6.00]
+  fixed_noiseoff       - CNN  None:  +0.22 [ -3.30, +3.52]  Linear:  +0.22 [ -2.86, +3.30]  Star:  +9.25 [ +5.29,+13.44]  Full:  +1.76 [ -1.54, +5.07]  mean:  +2.86 [ +0.39, +5.34]
+  stochastic_noiseoff  - CNN  None:  +0.76 [ -2.76, +4.16]  Linear:  +0.53 [ -2.60, +3.61]  Star:  +9.37 [ +5.29,+13.46]  Full:  +2.20 [ -1.10, +5.51]  mean:  +3.22 [ +0.69, +5.72]
+  stochastic           - CNN  None:  +1.32 [ -2.26, +4.77]  Linear:  +1.49 [ -1.58, +4.54]  Star: +10.13 [ +6.10,+14.22]  Full:  +2.74 [ -0.63, +6.09]  mean:  +3.92 [ +1.45, +6.39]
+
+====================================================================================================
+CIFAR10: 50 class-0 images, 450 other images
+====================================================================================================
+[class0]  RA: CNN=18.00, QS-None-stochastic=28.00, QS-Linear-stochastic=21.40, QS-Star-stochastic=9.70, QS-Full-stochastic=26.60
+  backbone_noiseoff    - CNN  None: -18.00 [-30.00, -8.00]  Linear: -18.00 [-30.00, -8.00]  Star: -18.00 [-30.00, -8.00]  Full: -18.00 [-30.00, -8.00]  mean: -18.00 [-30.00, -8.00]
+  fixed_noiseoff       - CNN  None:  +8.00 [ -4.00,+20.00]  Linear:  +2.00 [ -4.00, +8.00]  Star: -12.00 [-22.00, -4.00]  Full:  +4.00 [ -6.00,+16.00]  mean:  +0.50 [ -7.00, +7.50]
+  stochastic_noiseoff  - CNN  None:  +8.80 [ -3.60,+20.80]  Linear:  -0.10 [ -7.10, +6.90]  Star:  -9.30 [-19.30, +0.00]  Full:  +4.00 [ -6.00,+16.00]  mean:  +0.85 [ -6.55, +7.95]
+  stochastic           - CNN  None: +10.00 [ -3.30,+22.80]  Linear:  +3.40 [ -3.10,+10.10]  Star:  -8.30 [-18.00, -0.10]  Full:  +8.60 [ -1.00,+19.20]  mean:  +3.42 [ -3.82,+10.52]
+[other]  RA: CNN=15.78, QS-None-stochastic=19.66, QS-Linear-stochastic=25.21, QS-Star-stochastic=24.90, QS-Full-stochastic=23.76
+  backbone_noiseoff    - CNN  None:  +2.67 [ -0.67, +6.00]  Linear:  +9.33 [ +5.33,+13.33]  Star:  +6.44 [ +3.11,+10.00]  Full:  +7.33 [ +4.00,+10.67]  mean:  +6.44 [ +3.67, +9.22]
+  fixed_noiseoff       - CNN  None:  +1.33 [ -2.00, +4.67]  Linear:  +7.33 [ +3.56,+11.11]  Star:  +5.78 [ +2.44, +9.11]  Full:  +5.56 [ +2.44, +8.89]  mean:  +5.00 [ +2.33, +7.67]
+  stochastic_noiseoff  - CNN  None:  +1.58 [ -1.73, +4.82]  Linear:  +7.78 [ +3.78,+11.78]  Star:  +5.89 [ +2.56, +9.22]  Full:  +5.86 [ +2.68, +9.11]  mean:  +5.27 [ +2.64, +7.94]
+  stochastic           - CNN  None:  +3.88 [ +0.49, +7.27]  Linear:  +9.43 [ +5.53,+13.38]  Star:  +9.12 [ +5.76,+12.56]  Full:  +7.98 [ +4.73,+11.23]  mean:  +7.60 [ +4.84,+10.39]
+

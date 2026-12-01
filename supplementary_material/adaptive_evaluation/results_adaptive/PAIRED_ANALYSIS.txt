@@ -1,0 +1,92 @@
+PAIRED ANALYSIS OF THE FOLLOW-UP RESULTS (worst case over all attacks, same 500 images per dataset)
+95% CIs: paired bootstrap over images, 10000 resamples, seed 0. Values in percentage points.
+RA = worst-case robust accuracy over all 500 images (selection value; see module docstring).
+RA_direct = the same, over the attacks run on the model itself (no transferred adversarial examples).
+
+====================================================================================================
+MNIST
+====================================================================================================
+model                          clean_acc  RA_worst           95% CI RA_reeval RA_direct  RA_cls0 RA_other CA_cls0_att
+CNN                                97.95      3.40     [2.00, 5.00]      3.40      3.40     0.00     3.78      100.00
+QS-None-backbone_noiseoff          88.32      2.80     [1.40, 4.40]      2.80      2.80     0.00     3.11        0.00
+QS-None-fixed_noiseoff             98.07      6.80     [4.60, 9.00]      6.80      7.20    42.00     2.89      100.00
+QS-None-stochastic_noiseoff        98.11      7.25     [5.05, 9.62]      7.27     13.99    44.50     3.11      100.00
+QS-None-stochastic                 98.13      7.00     [4.83, 9.30]      7.04     10.46    41.30     3.19      100.00
+QS-Linear-backbone_noiseoff        89.97      2.20     [1.00, 3.60]      2.20      2.20     0.00     2.44       12.00
+QS-Linear-fixed_noiseoff           99.11      4.00     [2.40, 5.80]      4.00      4.00    18.00     2.44      100.00
+QS-Linear-stochastic_noiseoff      99.11      4.00     [2.40, 5.80]      4.00     21.20    18.00     2.44      100.00
+QS-Linear-stochastic               99.11      4.55     [2.82, 6.40]      4.59     14.49    18.80     2.97      100.00
+QS-Star-backbone_noiseoff          95.40      7.00     [4.80, 9.20]      7.00      7.00     0.00     7.78       72.00
+QS-Star-fixed_noiseoff             98.74      6.20     [4.20, 8.20]      6.20      7.40     2.00     6.67      100.00
+QS-Star-stochastic_noiseoff        98.74      7.46     [5.20, 9.72]      7.48     18.43    14.00     6.73      100.00
+QS-Star-stochastic                 98.71      7.11     [4.94, 9.25]      7.19     12.19     2.70     7.60      100.00
+QS-Full-backbone_noiseoff          99.14      5.20     [3.40, 7.20]      5.20      5.20    22.00     3.33      100.00
+QS-Full-fixed_noiseoff             99.13      5.00     [3.20, 7.00]      5.00      5.20    20.00     3.33      100.00
+QS-Full-stochastic_noiseoff        99.13      5.20     [3.40, 7.20]      5.20     18.00    20.00     3.56      100.00
+QS-Full-stochastic                 99.15      5.44     [3.58, 7.44]      5.56      9.31    22.00     3.60      100.00
+
+comparison                                                           None                   Linear                     Star                     Full       mean of topologies
+total: deployed QShield - CNN                       +3.60 [ +1.05, +6.23]    +1.15 [ -1.10, +3.48]    +3.71 [ +1.23, +6.18]    +2.04 [ -0.18, +4.32]    +2.62 [ +0.72, +4.52]
+backbone training: backbone - CNN                   -0.60 [ -2.60, +1.40]    -1.20 [ -3.20, +0.60]    +3.60 [ +1.20, +6.00]    +1.80 [ -0.40, +4.00]    +0.90 [ -0.85, +2.60]
+fusion, fixed projection: fixed - backbone          +4.00 [ +2.40, +5.80]    +1.80 [ +0.80, +3.00]    -0.80 [ -1.80, +0.00]    -0.20 [ -0.60, +0.00]    +1.20 [ +0.55, +1.90]
+random projection: stochastic_noiseoff - fixed      +0.45 [ +0.03, +1.07]    +0.00 [ +0.00, +0.00]    +1.26 [ +0.40, +2.32]    +0.20 [ +0.00, +0.60]    +0.48 [ +0.21, +0.79]
+input noise: stochastic - stochastic_noiseoff       -0.25 [ -0.91, +0.21]    +0.55 [ +0.08, +1.18]    -0.35 [ -1.52, +0.71]    +0.24 [ -0.40, +0.90]    +0.05 [ -0.33, +0.41]
+
+====================================================================================================
+OrganAMNIST
+====================================================================================================
+model                          clean_acc  RA_worst           95% CI RA_reeval RA_direct  RA_cls0 RA_other CA_cls0_att
+CNN                                88.90     24.60   [21.00, 28.40]     24.60     24.60     6.52    26.43       93.48
+QS-None-backbone_noiseoff          79.53     25.00   [21.20, 28.80]     25.00     25.00     0.00    27.53       26.09
+QS-None-fixed_noiseoff             83.80     24.20   [20.40, 28.00]     24.20     24.60     0.00    26.65       73.91
+QS-None-stochastic_noiseoff        83.88     24.69   [20.89, 28.58]     24.72     27.00     0.00    27.19       73.91
+QS-None-stochastic                 83.89     25.20   [21.42, 29.04]     25.30     25.64     0.00    27.75       73.91
+QS-Linear-backbone_noiseoff        78.65     25.00   [21.20, 28.80]     25.00     25.00     0.00    27.53        0.00
+QS-Linear-fixed_noiseoff           85.73     24.80   [21.20, 28.60]     24.80     25.00     6.52    26.65       89.13
+QS-Linear-stochastic_noiseoff      85.69     25.08   [21.40, 28.96]     25.09     35.44     6.52    26.96       89.13
+QS-Linear-stochastic               85.50     25.95   [22.17, 29.81]     26.09     33.19     6.52    27.92       89.13
+QS-Star-backbone_noiseoff          80.71     33.00   [28.80, 37.20]     33.00     33.00     0.00    36.34       19.57
+QS-Star-fixed_noiseoff             84.86     32.60   [28.60, 36.80]     32.60     33.00     2.17    35.68       86.96
+QS-Star-stochastic_noiseoff        84.95     33.22   [29.11, 37.42]     33.23     37.19     7.72    35.80       86.96
+QS-Star-stochastic                 84.92     33.40   [29.37, 37.54]     33.73     34.46     2.17    36.56       86.96
+QS-Full-backbone_noiseoff          77.89     25.80   [22.00, 29.60]     25.80     25.80     0.00    28.41        0.00
+QS-Full-fixed_noiseoff             84.91     27.00   [23.20, 31.00]     27.00     27.40    15.22    28.19       86.96
+QS-Full-stochastic_noiseoff        84.96     27.44   [23.60, 31.44]     27.43     32.44    15.65    28.63       86.96
+QS-Full-stochastic                 84.80     28.14   [24.28, 32.13]     28.31     31.79    17.93    29.17       86.96
+
+comparison                                                           None                   Linear                     Star                     Full       mean of topologies
+total: deployed QShield - CNN                       +0.60 [ -2.70, +3.85]    +1.35 [ -1.52, +4.30]    +8.80 [ +4.98,+12.57]    +3.54 [ +0.31, +6.80]    +3.57 [ +1.22, +5.92]
+backbone training: backbone - CNN                   +0.40 [ -3.00, +3.60]    +0.40 [ -2.40, +3.40]    +8.40 [ +4.60,+12.20]    +1.20 [ -2.00, +4.40]    +2.60 [ +0.15, +5.00]
+fusion, fixed projection: fixed - backbone          -0.80 [ -1.60, -0.20]    -0.20 [ -1.20, +0.80]    -0.40 [ -1.60, +0.60]    +1.20 [ +0.20, +2.40]    -0.05 [ -0.60, +0.55]
+random projection: stochastic_noiseoff - fixed      +0.49 [ +0.00, +1.18]    +0.28 [ +0.00, +0.76]    +0.62 [ +0.11, +1.33]    +0.44 [ +0.00, +1.04]    +0.46 [ +0.20, +0.75]
+input noise: stochastic - stochastic_noiseoff       +0.51 [ -0.11, +1.18]    +0.87 [ +0.04, +1.77]    +0.18 [ -0.67, +1.00]    +0.70 [ +0.19, +1.35]    +0.57 [ +0.21, +0.95]
+
+====================================================================================================
+CIFAR10
+====================================================================================================
+model                          clean_acc  RA_worst           95% CI RA_reeval RA_direct  RA_cls0 RA_other CA_cls0_att
+CNN                                79.69     16.00   [12.80, 19.20]     16.00     16.00    18.00    15.78       84.00
+QS-None-backbone_noiseoff          70.53     16.60   [13.40, 19.80]     16.60     16.60     0.00    18.44        0.00
+QS-None-fixed_noiseoff             77.74     18.00   [14.60, 21.40]     18.00     18.00    26.00    17.11       88.00
+QS-None-stochastic_noiseoff        77.74     18.30   [15.01, 21.73]     18.28     20.97    26.80    17.36       88.00
+QS-None-stochastic                 77.61     20.49   [17.08, 23.97]     20.96     21.30    28.00    19.66       90.00
+QS-Linear-backbone_noiseoff        68.94     22.60   [19.00, 26.20]     22.60     22.60     0.00    25.11        0.00
+QS-Linear-fixed_noiseoff           75.24     22.80   [19.20, 26.40]     22.80     23.20    20.00    23.11       74.00
+QS-Linear-stochastic_noiseoff      75.34     22.99   [19.38, 26.67]     23.02     24.57    17.90    23.56       72.00
+QS-Linear-stochastic               75.24     24.83   [21.19, 28.59]     25.26     24.93    21.40    25.21       72.00
+QS-Star-backbone_noiseoff          73.24     20.00   [16.60, 23.60]     20.00     20.00     0.00    22.22        4.00
+QS-Star-fixed_noiseoff             79.89     20.00   [16.60, 23.60]     20.00     20.20     6.00    21.56       84.00
+QS-Star-stochastic_noiseoff        79.93     20.37   [16.94, 23.97]     20.41     23.13     8.70    21.67       84.00
+QS-Star-stochastic                 79.82     23.38   [19.78, 27.04]     23.72     23.93     9.70    24.90       84.00
+QS-Full-backbone_noiseoff          74.54     20.80   [17.20, 24.40]     20.80     20.80     0.00    23.11       20.00
+QS-Full-fixed_noiseoff             79.40     21.40   [17.80, 25.00]     21.40     21.60    22.00    21.33       78.00
+QS-Full-stochastic_noiseoff        79.50     21.67   [18.07, 25.21]     21.64     24.15    22.00    21.63       78.00
+QS-Full-stochastic                 79.38     24.04   [20.37, 27.70]     24.41     24.55    26.60    23.76       80.00
+
+comparison                                                           None                   Linear                     Star                     Full       mean of topologies
+total: deployed QShield - CNN                       +4.49 [ +1.28, +7.69]    +8.83 [ +5.24,+12.44]    +7.38 [ +4.15,+10.65]    +8.04 [ +4.96,+11.21]    +7.18 [ +4.70, +9.70]
+backbone training: backbone - CNN                   +0.60 [ -2.60, +3.80]    +6.60 [ +2.80,+10.40]    +4.00 [ +0.60, +7.40]    +4.80 [ +1.60, +8.00]    +4.00 [ +1.20, +6.75]
+fusion, fixed projection: fixed - backbone          +1.40 [ -0.20, +3.20]    +0.20 [ -1.40, +1.80]    +0.00 [ -1.00, +1.00]    +0.60 [ -1.00, +2.40]    +0.55 [ -0.50, +1.70]
+random projection: stochastic_noiseoff - fixed      +0.30 [ +0.05, +0.62]    +0.19 [ -0.49, +0.98]    +0.37 [ +0.00, +0.91]    +0.27 [ +0.00, +0.74]    +0.28 [ +0.06, +0.55]
+input noise: stochastic - stochastic_noiseoff       +2.19 [ +1.13, +3.36]    +1.84 [ +0.97, +2.85]    +3.01 [ +1.71, +4.41]    +2.37 [ +1.29, +3.60]    +2.35 [ +1.74, +3.00]
+

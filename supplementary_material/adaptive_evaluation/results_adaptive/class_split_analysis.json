@@ -1,0 +1,758 @@
+{
+ "MNIST": {
+  "n_class0": 50,
+  "n_other": 450,
+  "subsets": {
+   "class0": {
+    "RA": {
+     "CNN": 0.0,
+     "QS-None-backbone_noiseoff": 0.0,
+     "QS-None-fixed_noiseoff": 42.0,
+     "QS-None-stochastic_noiseoff": 44.5,
+     "QS-None-stochastic": 41.300000000000004,
+     "QS-Linear-backbone_noiseoff": 0.0,
+     "QS-Linear-fixed_noiseoff": 18.0,
+     "QS-Linear-stochastic_noiseoff": 18.0,
+     "QS-Linear-stochastic": 18.799999999999997,
+     "QS-Star-backbone_noiseoff": 0.0,
+     "QS-Star-fixed_noiseoff": 2.0,
+     "QS-Star-stochastic_noiseoff": 14.000000000000002,
+     "QS-Star-stochastic": 2.7,
+     "QS-Full-backbone_noiseoff": 22.0,
+     "QS-Full-fixed_noiseoff": 20.0,
+     "QS-Full-stochastic_noiseoff": 20.0,
+     "QS-Full-stochastic": 22.0
+    },
+    "diff_vs_CNN": {
+     "QS-None-backbone_noiseoff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "QS-Linear-backbone_noiseoff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "QS-Star-backbone_noiseoff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "QS-Full-backbone_noiseoff": [
+      22.0,
+      12.0,
+      34.0
+     ],
+     "mean-backbone_noiseoff": [
+      5.5,
+      3.0,
+      8.5
+     ],
+     "QS-None-fixed_noiseoff": [
+      42.0,
+      28.000000000000004,
+      56.00000000000001
+     ],
+     "QS-Linear-fixed_noiseoff": [
+      18.0,
+      8.0,
+      30.0
+     ],
+     "QS-Star-fixed_noiseoff": [
+      2.0,
+      0.0,
+      6.0
+     ],
+     "QS-Full-fixed_noiseoff": [
+      20.0,
+      10.0,
+      32.0
+     ],
+     "mean-fixed_noiseoff": [
+      20.5,
+      14.000000000000002,
+      27.500000000000004
+     ],
+     "QS-None-stochastic_noiseoff": [
+      44.5,
+      32.1,
+      58.4
+     ],
+     "QS-Linear-stochastic_noiseoff": [
+      18.0,
+      8.0,
+      30.0
+     ],
+     "QS-Star-stochastic_noiseoff": [
+      14.000000000000002,
+      6.0,
+      24.0
+     ],
+     "QS-Full-stochastic_noiseoff": [
+      20.0,
+      10.0,
+      32.0
+     ],
+     "mean-stochastic_noiseoff": [
+      24.125,
+      16.675,
+      32.150000000000006
+     ],
+     "QS-None-stochastic": [
+      41.300000000000004,
+      28.499999999999996,
+      54.79999999999999
+     ],
+     "QS-Linear-stochastic": [
+      18.799999999999997,
+      8.8,
+      30.2
+     ],
+     "QS-Star-stochastic": [
+      2.7,
+      0.0,
+      7.000000000000001
+     ],
+     "QS-Full-stochastic": [
+      22.0,
+      11.8,
+      34.0
+     ],
+     "mean-stochastic": [
+      21.2,
+      14.774375000000001,
+      28.424999999999994
+     ]
+    }
+   },
+   "other": {
+    "RA": {
+     "CNN": 3.7777777777777777,
+     "QS-None-backbone_noiseoff": 3.111111111111111,
+     "QS-None-fixed_noiseoff": 2.888888888888889,
+     "QS-None-stochastic_noiseoff": 3.111111111111111,
+     "QS-None-stochastic": 3.188888888888889,
+     "QS-Linear-backbone_noiseoff": 2.4444444444444446,
+     "QS-Linear-fixed_noiseoff": 2.4444444444444446,
+     "QS-Linear-stochastic_noiseoff": 2.4444444444444446,
+     "QS-Linear-stochastic": 2.966666666666667,
+     "QS-Star-backbone_noiseoff": 7.777777777777778,
+     "QS-Star-fixed_noiseoff": 6.666666666666667,
+     "QS-Star-stochastic_noiseoff": 6.7333333333333325,
+     "QS-Star-stochastic": 7.600000000000001,
+     "QS-Full-backbone_noiseoff": 3.3333333333333335,
+     "QS-Full-fixed_noiseoff": 3.3333333333333335,
+     "QS-Full-stochastic_noiseoff": 3.5555555555555554,
+     "QS-Full-stochastic": 3.5999999999999996
+    },
+    "diff_vs_CNN": {
+     "QS-None-backbone_noiseoff": [
+      -0.6666666666666667,
+      -2.888888888888889,
+      1.5555555555555556
+     ],
+     "QS-Linear-backbone_noiseoff": [
+      -1.3333333333333335,
+      -3.5555555555555554,
+      0.6666666666666667
+     ],
+     "QS-Star-backbone_noiseoff": [
+      4.0,
+      1.3333333333333335,
+      6.888888888888889
+     ],
+     "QS-Full-backbone_noiseoff": [
+      -0.4444444444444444,
+      -2.666666666666667,
+      1.7777777777777777
+     ],
+     "mean-backbone_noiseoff": [
+      0.3888888888888889,
+      -1.5555555555555556,
+      2.2777777777777777
+     ],
+     "QS-None-fixed_noiseoff": [
+      -0.8888888888888888,
+      -3.111111111111111,
+      1.3333333333333335
+     ],
+     "QS-Linear-fixed_noiseoff": [
+      -1.3333333333333335,
+      -3.5555555555555554,
+      0.6666666666666667
+     ],
+     "QS-Star-fixed_noiseoff": [
+      2.888888888888889,
+      0.2222222222222222,
+      5.777777777777778
+     ],
+     "QS-Full-fixed_noiseoff": [
+      -0.4444444444444444,
+      -2.666666666666667,
+      1.7777777777777777
+     ],
+     "mean-fixed_noiseoff": [
+      0.05555555555555555,
+      -1.9444444444444444,
+      1.9444444444444444
+     ],
+     "QS-None-stochastic_noiseoff": [
+      -0.6666666666666667,
+      -2.888888888888889,
+      1.5555555555555556
+     ],
+     "QS-Linear-stochastic_noiseoff": [
+      -1.3333333333333335,
+      -3.5555555555555554,
+      0.6666666666666667
+     ],
+     "QS-Star-stochastic_noiseoff": [
+      2.9555555555555557,
+      0.2222222222222222,
+      5.777777777777778
+     ],
+     "QS-Full-stochastic_noiseoff": [
+      -0.2222222222222222,
+      -2.4444444444444446,
+      2.0
+     ],
+     "mean-stochastic_noiseoff": [
+      0.18333333333333338,
+      -1.7445833333333332,
+      2.055555555555556
+     ],
+     "QS-None-stochastic": [
+      -0.588888888888889,
+      -2.7666666666666666,
+      1.5999999999999996
+     ],
+     "QS-Linear-stochastic": [
+      -0.8111111111111112,
+      -3.044722222222222,
+      1.3777777777777778
+     ],
+     "QS-Star-stochastic": [
+      3.822222222222222,
+      1.1111111111111112,
+      6.633333333333333
+     ],
+     "QS-Full-stochastic": [
+      -0.17777777777777776,
+      -2.3111111111111113,
+      1.9555555555555553
+     ],
+     "mean-stochastic": [
+      0.5611111111111111,
+      -1.3529166666666668,
+      2.413888888888889
+     ]
+    }
+   }
+  }
+ },
+ "OrganAMNIST": {
+  "n_class0": 46,
+  "n_other": 454,
+  "subsets": {
+   "class0": {
+    "RA": {
+     "CNN": 6.521739130434782,
+     "QS-None-backbone_noiseoff": 0.0,
+     "QS-None-fixed_noiseoff": 0.0,
+     "QS-None-stochastic_noiseoff": 0.0,
+     "QS-None-stochastic": 0.0,
+     "QS-Linear-backbone_noiseoff": 0.0,
+     "QS-Linear-fixed_noiseoff": 6.521739130434782,
+     "QS-Linear-stochastic_noiseoff": 6.521739130434782,
+     "QS-Linear-stochastic": 6.521739130434782,
+     "QS-Star-backbone_noiseoff": 0.0,
+     "QS-Star-fixed_noiseoff": 2.1739130434782608,
+     "QS-Star-stochastic_noiseoff": 7.717391304347826,
+     "QS-Star-stochastic": 2.1739130434782608,
+     "QS-Full-backbone_noiseoff": 0.0,
+     "QS-Full-fixed_noiseoff": 15.217391304347828,
+     "QS-Full-stochastic_noiseoff": 15.65217391304348,
+     "QS-Full-stochastic": 17.934782608695652
+    },
+    "diff_vs_CNN": {
+     "QS-None-backbone_noiseoff": [
+      -6.521739130434782,
+      -15.217391304347828,
+      0.0
+     ],
+     "QS-Linear-backbone_noiseoff": [
+      -6.521739130434782,
+      -15.217391304347828,
+      0.0
+     ],
+     "QS-Star-backbone_noiseoff": [
+      -6.521739130434782,
+      -15.217391304347828,
+      0.0
+     ],
+     "QS-Full-backbone_noiseoff": [
+      -6.521739130434782,
+      -15.217391304347828,
+      0.0
+     ],
+     "mean-backbone_noiseoff": [
+      -6.521739130434782,
+      -15.217391304347828,
+      0.0
+     ],
+     "QS-None-fixed_noiseoff": [
+      -6.521739130434782,
+      -15.217391304347828,
+      0.0
+     ],
+     "QS-Linear-fixed_noiseoff": [
+      0.0,
+      -8.695652173913043,
+      8.695652173913043
+     ],
+     "QS-Star-fixed_noiseoff": [
+      -4.3478260869565215,
+      -10.869565217391305,
+      0.0
+     ],
+     "QS-Full-fixed_noiseoff": [
+      8.695652173913043,
+      0.0,
+      19.565217391304348
+     ],
+     "mean-fixed_noiseoff": [
+      -0.5434782608695652,
+      -7.608695652173914,
+      4.891304347826087
+     ],
+     "QS-None-stochastic_noiseoff": [
+      -6.521739130434782,
+      -15.217391304347828,
+      0.0
+     ],
+     "QS-Linear-stochastic_noiseoff": [
+      0.0,
+      -8.695652173913043,
+      8.695652173913043
+     ],
+     "QS-Star-stochastic_noiseoff": [
+      1.1956521739130435,
+      -5.326086956521739,
+      7.717391304347826
+     ],
+     "QS-Full-stochastic_noiseoff": [
+      9.130434782608695,
+      0.0,
+      20.0
+     ],
+     "mean-stochastic_noiseoff": [
+      0.9510869565217392,
+      -5.570652173913043,
+      6.059782608695652
+     ],
+     "QS-None-stochastic": [
+      -6.521739130434782,
+      -15.217391304347828,
+      0.0
+     ],
+     "QS-Linear-stochastic": [
+      0.0,
+      -8.695652173913043,
+      8.695652173913043
+     ],
+     "QS-Star-stochastic": [
+      -4.3478260869565215,
+      -10.869565217391305,
+      0.0
+     ],
+     "QS-Full-stochastic": [
+      11.41304347826087,
+      0.760869565217391,
+      22.394021739130395
+     ],
+     "mean-stochastic": [
+      0.13586956521739135,
+      -6.956521739130435,
+      5.951766304347816
+     ]
+    }
+   },
+   "other": {
+    "RA": {
+     "CNN": 26.431718061674008,
+     "QS-None-backbone_noiseoff": 27.53303964757709,
+     "QS-None-fixed_noiseoff": 26.651982378854626,
+     "QS-None-stochastic_noiseoff": 27.19162995594714,
+     "QS-None-stochastic": 27.75330396475771,
+     "QS-Linear-backbone_noiseoff": 27.53303964757709,
+     "QS-Linear-fixed_noiseoff": 26.651982378854626,
+     "QS-Linear-stochastic_noiseoff": 26.96035242290749,
+     "QS-Linear-stochastic": 27.918502202643168,
+     "QS-Star-backbone_noiseoff": 36.34361233480176,
+     "QS-Star-fixed_noiseoff": 35.68281938325991,
+     "QS-Star-stochastic_noiseoff": 35.80396475770925,
+     "QS-Star-stochastic": 36.56387665198238,
+     "QS-Full-backbone_noiseoff": 28.41409691629956,
+     "QS-Full-fixed_noiseoff": 28.193832599118945,
+     "QS-Full-stochastic_noiseoff": 28.634361233480178,
+     "QS-Full-stochastic": 29.174008810572683
+    },
+    "diff_vs_CNN": {
+     "QS-None-backbone_noiseoff": [
+      1.1013215859030838,
+      -2.643171806167401,
+      4.6255506607929515
+     ],
+     "QS-Linear-backbone_noiseoff": [
+      1.1013215859030838,
+      -1.9823788546255507,
+      4.185022026431718
+     ],
+     "QS-Star-backbone_noiseoff": [
+      9.911894273127754,
+      5.947136563876652,
+      14.096916299559473
+     ],
+     "QS-Full-backbone_noiseoff": [
+      1.9823788546255507,
+      -1.3215859030837005,
+      5.286343612334802
+     ],
+     "mean-backbone_noiseoff": [
+      3.524229074889868,
+      1.0448788546255519,
+      6.002202643171806
+     ],
+     "QS-None-fixed_noiseoff": [
+      0.22026431718061676,
+      -3.303964757709251,
+      3.524229074889868
+     ],
+     "QS-Linear-fixed_noiseoff": [
+      0.22026431718061676,
+      -2.8634361233480177,
+      3.303964757709251
+     ],
+     "QS-Star-fixed_noiseoff": [
+      9.251101321585903,
+      5.286343612334802,
+      13.43612334801762
+     ],
+     "QS-Full-fixed_noiseoff": [
+      1.762114537444934,
+      -1.5418502202643172,
+      5.066079295154185
+     ],
+     "mean-fixed_noiseoff": [
+      2.8634361233480177,
+      0.3854625550660793,
+      5.341409691629956
+     ],
+     "QS-None-stochastic_noiseoff": [
+      0.7599118942731278,
+      -2.76431718061674,
+      4.162995594713656
+     ],
+     "QS-Linear-stochastic_noiseoff": [
+      0.5286343612334803,
+      -2.5991189427312773,
+      3.612334801762114
+     ],
+     "QS-Star-stochastic_noiseoff": [
+      9.37224669603524,
+      5.286343612334802,
+      13.458700440528629
+     ],
+     "QS-Full-stochastic_noiseoff": [
+      2.2026431718061676,
+      -1.1013215859030838,
+      5.506607929515418
+     ],
+     "mean-stochastic_noiseoff": [
+      3.2158590308370045,
+      0.691079295154185,
+      5.7159278634361215
+     ],
+     "QS-None-stochastic": [
+      1.3215859030837005,
+      -2.2577092511013213,
+      4.768722466960352
+     ],
+     "QS-Linear-stochastic": [
+      1.486784140969163,
+      -1.575165198237885,
+      4.537444933920705
+     ],
+     "QS-Star-stochastic": [
+      10.13215859030837,
+      6.101321585903084,
+      14.218337004405281
+     ],
+     "QS-Full-stochastic": [
+      2.7422907488986783,
+      -0.6277533039647576,
+      6.090308370044053
+     ],
+     "mean-stochastic": [
+      3.920704845814978,
+      1.4509223568281937,
+      6.39048733480176
+     ]
+    }
+   }
+  }
+ },
+ "CIFAR10": {
+  "n_class0": 50,
+  "n_other": 450,
+  "subsets": {
+   "class0": {
+    "RA": {
+     "CNN": 18.0,
+     "QS-None-backbone_noiseoff": 0.0,
+     "QS-None-fixed_noiseoff": 26.0,
+     "QS-None-stochastic_noiseoff": 26.8,
+     "QS-None-stochastic": 28.000000000000004,
+     "QS-Linear-backbone_noiseoff": 0.0,
+     "QS-Linear-fixed_noiseoff": 20.0,
+     "QS-Linear-stochastic_noiseoff": 17.9,
+     "QS-Linear-stochastic": 21.400000000000002,
+     "QS-Star-backbone_noiseoff": 0.0,
+     "QS-Star-fixed_noiseoff": 6.0,
+     "QS-Star-stochastic_noiseoff": 8.7,
+     "QS-Star-stochastic": 9.7,
+     "QS-Full-backbone_noiseoff": 0.0,
+     "QS-Full-fixed_noiseoff": 22.0,
+     "QS-Full-stochastic_noiseoff": 22.0,
+     "QS-Full-stochastic": 26.6
+    },
+    "diff_vs_CNN": {
+     "QS-None-backbone_noiseoff": [
+      -18.0,
+      -30.0,
+      -8.0
+     ],
+     "QS-Linear-backbone_noiseoff": [
+      -18.0,
+      -30.0,
+      -8.0
+     ],
+     "QS-Star-backbone_noiseoff": [
+      -18.0,
+      -30.0,
+      -8.0
+     ],
+     "QS-Full-backbone_noiseoff": [
+      -18.0,
+      -30.0,
+      -8.0
+     ],
+     "mean-backbone_noiseoff": [
+      -18.0,
+      -30.0,
+      -8.0
+     ],
+     "QS-None-fixed_noiseoff": [
+      8.0,
+      -4.0,
+      20.0
+     ],
+     "QS-Linear-fixed_noiseoff": [
+      2.0,
+      -4.0,
+      8.0
+     ],
+     "QS-Star-fixed_noiseoff": [
+      -12.0,
+      -22.0,
+      -4.0
+     ],
+     "QS-Full-fixed_noiseoff": [
+      4.0,
+      -6.0,
+      16.0
+     ],
+     "mean-fixed_noiseoff": [
+      0.5,
+      -7.000000000000001,
+      7.5
+     ],
+     "QS-None-stochastic_noiseoff": [
+      8.8,
+      -3.5999999999999996,
+      20.8
+     ],
+     "QS-Linear-stochastic_noiseoff": [
+      -0.09999999999999987,
+      -7.1,
+      6.9
+     ],
+     "QS-Star-stochastic_noiseoff": [
+      -9.3,
+      -19.3,
+      0.0
+     ],
+     "QS-Full-stochastic_noiseoff": [
+      4.0,
+      -6.0,
+      16.0
+     ],
+     "mean-stochastic_noiseoff": [
+      0.8500000000000001,
+      -6.550000000000001,
+      7.949999999999998
+     ],
+     "QS-None-stochastic": [
+      10.0,
+      -3.299999999999999,
+      22.8
+     ],
+     "QS-Linear-stochastic": [
+      3.3999999999999995,
+      -3.1024999999999983,
+      10.1
+     ],
+     "QS-Star-stochastic": [
+      -8.3,
+      -18.0,
+      -0.09999999999999996
+     ],
+     "QS-Full-stochastic": [
+      8.6,
+      -1.0000000000000004,
+      19.2
+     ],
+     "mean-stochastic": [
+      3.4249999999999994,
+      -3.8249999999999997,
+      10.524999999999999
+     ]
+    }
+   },
+   "other": {
+    "RA": {
+     "CNN": 15.777777777777777,
+     "QS-None-backbone_noiseoff": 18.444444444444443,
+     "QS-None-fixed_noiseoff": 17.11111111111111,
+     "QS-None-stochastic_noiseoff": 17.355555555555554,
+     "QS-None-stochastic": 19.655555555555555,
+     "QS-Linear-backbone_noiseoff": 25.11111111111111,
+     "QS-Linear-fixed_noiseoff": 23.11111111111111,
+     "QS-Linear-stochastic_noiseoff": 23.555555555555554,
+     "QS-Linear-stochastic": 25.211111111111105,
+     "QS-Star-backbone_noiseoff": 22.22222222222222,
+     "QS-Star-fixed_noiseoff": 21.555555555555557,
+     "QS-Star-stochastic_noiseoff": 21.666666666666668,
+     "QS-Star-stochastic": 24.900000000000002,
+     "QS-Full-backbone_noiseoff": 23.11111111111111,
+     "QS-Full-fixed_noiseoff": 21.333333333333336,
+     "QS-Full-stochastic_noiseoff": 21.633333333333333,
+     "QS-Full-stochastic": 23.755555555555556
+    },
+    "diff_vs_CNN": {
+     "QS-None-backbone_noiseoff": [
+      2.666666666666667,
+      -0.6666666666666667,
+      6.0
+     ],
+     "QS-Linear-backbone_noiseoff": [
+      9.333333333333334,
+      5.333333333333334,
+      13.333333333333334
+     ],
+     "QS-Star-backbone_noiseoff": [
+      6.444444444444445,
+      3.111111111111111,
+      10.0
+     ],
+     "QS-Full-backbone_noiseoff": [
+      7.333333333333333,
+      4.0,
+      10.666666666666668
+     ],
+     "mean-backbone_noiseoff": [
+      6.444444444444445,
+      3.6666666666666665,
+      9.222222222222221
+     ],
+     "QS-None-fixed_noiseoff": [
+      1.3333333333333335,
+      -2.0,
+      4.666666666666667
+     ],
+     "QS-Linear-fixed_noiseoff": [
+      7.333333333333333,
+      3.5555555555555554,
+      11.11111111111111
+     ],
+     "QS-Star-fixed_noiseoff": [
+      5.777777777777778,
+      2.4444444444444446,
+      9.11111111111111
+     ],
+     "QS-Full-fixed_noiseoff": [
+      5.555555555555555,
+      2.4444444444444446,
+      8.88888888888889
+     ],
+     "mean-fixed_noiseoff": [
+      5.0,
+      2.3333333333333335,
+      7.666666666666666
+     ],
+     "QS-None-stochastic_noiseoff": [
+      1.5777777777777775,
+      -1.7333333333333336,
+      4.822499999999996
+     ],
+     "QS-Linear-stochastic_noiseoff": [
+      7.777777777777778,
+      3.7777777777777777,
+      11.777777777777777
+     ],
+     "QS-Star-stochastic_noiseoff": [
+      5.888888888888888,
+      2.555555555555556,
+      9.224999999999959
+     ],
+     "QS-Full-stochastic_noiseoff": [
+      5.855555555555556,
+      2.677777777777778,
+      9.11111111111111
+     ],
+     "mean-stochastic_noiseoff": [
+      5.2749999999999995,
+      2.638888888888889,
+      7.941805555555553
+     ],
+     "QS-None-stochastic": [
+      3.8777777777777787,
+      0.488888888888889,
+      7.2666666666666675
+     ],
+     "QS-Linear-stochastic": [
+      9.433333333333334,
+      5.533333333333333,
+      13.377777777777776
+     ],
+     "QS-Star-stochastic": [
+      9.122222222222222,
+      5.7555555555555555,
+      12.55583333333333
+     ],
+     "QS-Full-stochastic": [
+      7.977777777777778,
+      4.733333333333334,
+      11.233611111111106
+     ],
+     "mean-stochastic": [
+      7.602777777777779,
+      4.844444444444444,
+      10.388958333333333
+     ]
+    }
+   }
+  }
+ }
+}
