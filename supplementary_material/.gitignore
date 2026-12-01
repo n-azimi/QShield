@@ -1,0 +1,17 @@
+# Resources that are downloaded or regenerated (see README.md, "External resources")
+adaptive_evaluation/data/
+adaptive_evaluation/checkpoints/
+adaptive_evaluation/third_party/
+**/adv/
+**/_cache/
+**/_status/
+**/logs/
+*.pt
+*.log
+
+# Outputs of re-runs
+**/results_rerun/
+**/results_redesign_rerun/
+
+__pycache__/
+*.pyc
