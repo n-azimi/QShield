@@ -1,0 +1,124 @@
+{
+  "description": "Follow-up study of the re-uploading head (gate 3 of preregistration/redesign_plan.md), run only if gate 2 passes: all datasets, PGD-AT arms with seeds 0-4 (CIFAR-10 seeds 0-2 reused from gate 2), TRADES pair with seeds 0-2, standard and primary budgets.",
+  "datasets": [
+    "CIFAR10",
+    "OrganAMNIST",
+    "MNIST"
+  ],
+  "provenance": false,
+  "train": {
+    "g2_cnn_at": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "g2_qhead_at": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "g2_fourier_at": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "g3_cnn_trades": [
+      0,
+      1,
+      2
+    ],
+    "g3_qhead_trades": [
+      0,
+      1,
+      2
+    ]
+  },
+  "evaluate_trained": true,
+  "eval_eps": {
+    "CIFAR10": [
+      2
+    ],
+    "OrganAMNIST": [
+      2
+    ],
+    "MNIST": [
+      32
+    ]
+  },
+  "analysis": true,
+  "analysis_module": "redesign",
+  "gate": 3,
+  "requires_gate2_pass": true,
+  "overrides": {
+    "paths": {
+      "results_dir": "results_redesign",
+      "data_cache_dir": "results/_cache/data"
+    },
+    "datasets": {
+      "MNIST": {
+        "eps": 0.3,
+        "eps_255": 76.5
+      },
+      "OrganAMNIST": {
+        "eps": 0.03137254901960784,
+        "eps_255": 8
+      },
+      "CIFAR10": {
+        "eps": 0.03137254901960784,
+        "eps_255": 8
+      }
+    },
+    "training": {
+      "_comment": "Redesign gates 2-3 (preregistration/redesign_plan.md): CIFAR-style ResNet-18 from scratch, SGD + Nesterov, cosine schedule, crop (+flip on CIFAR-10), mixed precision, PGD-AT 10 x 2.5*eps/10 at the training budget. Identical in the gate-2 and gate-3 plans, so gate 3 reuses the gate-2 CIFAR-10 models. MNIST: the training budget is ramped linearly over the first 5 epochs (all arms).",
+      "epochs": 30,
+      "epochs_by_dataset": {
+        "CIFAR10": 30,
+        "MNIST": 20,
+        "OrganAMNIST": 20
+      },
+      "batch_size": 128,
+      "optimizer": "sgd",
+      "momentum": 0.9,
+      "nesterov": true,
+      "lr": 0.1,
+      "weight_decay": 0.0005,
+      "lr_schedule": "cosine",
+      "pretrained": false,
+      "amp": true,
+      "augment": {
+        "CIFAR10": "crop_flip",
+        "MNIST": "crop",
+        "OrganAMNIST": "crop"
+      },
+      "adv_training": {
+        "steps": 10,
+        "step_size_factor": 2.5,
+        "random_start": true,
+        "craft_mode": "eval"
+      },
+      "dynamics_robust_probe": {
+        "enabled": true,
+        "seeds": [
+          0
+        ],
+        "n": 200,
+        "steps": 20
+      },
+      "eps_warmup_epochs": {
+        "MNIST": 5
+      }
+    },
+    "evaluation": {
+      "n_attack": 1000,
+      "eval_passes": 1,
+      "clean_passes": 1,
+      "batch_size": 128
+    }
+  }
+}

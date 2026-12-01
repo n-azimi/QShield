@@ -1,0 +1,138 @@
+{
+  "_comment": "Base configuration of the retraining experiments. Plans in configs/plans/*.json override any key of this file (deep merge). Every job stores the merged configuration it ran with and refuses to resume results written with a different configuration.",
+
+  "paths": {
+    "_comment": "Relative paths are resolved against the retraining_experiments directory. The defaults reuse the downloaded data, released checkpoints, QShield clone, and follow-up results of ../adaptive_evaluation, so nothing is downloaded or duplicated.",
+    "results_dir": "results",
+    "data_dir": "../adaptive_evaluation/data",
+    "released_models_dir": "../adaptive_evaluation/checkpoints",
+    "qshield_repo": "../adaptive_evaluation/third_party/QShield",
+    "followup_results_dir": "../adaptive_evaluation/results_adaptive"
+  },
+
+  "datasets": {
+    "MNIST":       {"eps": 0.12549019607843137, "eps_255": 32, "n_classes": 10, "channels": 1, "tag": "MNIST"},
+    "OrganAMNIST": {"eps": 0.03137254901960784, "eps_255": 8,  "n_classes": 11, "channels": 1, "tag": "OrganAMNIST"},
+    "CIFAR10":     {"eps": 0.00784313725490196, "eps_255": 2,  "n_classes": 10, "channels": 3, "tag": "CIFAR10"}
+  },
+
+  "topologies": {
+    "None": "no_entanglement_ansatz",
+    "Linear": "linear_entanglement_ansatz",
+    "Star": "star_entanglement_ansatz",
+    "Full": "full_entanglement_ansatz"
+  },
+
+  "qshield": {
+    "_comment": "Architecture of the released checkpoints (verified from checkpoint metadata in adaptive_evaluation, report section [1]).",
+    "circuit_depth": 1,
+    "noise_model": "mixed",
+    "noise_strength": 0.005,
+    "projection_scale": 0.1,
+    "input_noise_sigma": 0.01,
+    "dwm_hidden": 128,
+    "dwm_layers": 3,
+    "constant_prior_draws": 200000,
+    "constant_prior_seed": 12345
+  },
+
+  "training": {
+    "_comment": "Hyperparameters of the released notebook: Adam(lr=1e-3, coupled L2 weight decay 1e-4), batch 128, 10 epochs, no schedule, no augmentation, ImageNet-pretrained ResNet-18 with the notebook's grayscale stem adaptation, class-balanced undersampling of the training split (here seeded with data_seed = seed unless data_seed_fixed is set).",
+    "epochs": 10,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "pretrained": true,
+    "data_seed_fixed": null,
+    "deterministic_cudnn": false,
+    "checkpoint_every_epochs": 1,
+    "probe_n": 1000,
+    "probe_seed": 777,
+    "adv_training": {"steps": 10, "step_size_factor": 2.5, "random_start": true, "craft_mode": "eval"},
+    "dynamics_robust_probe": {"enabled": true, "seeds": [0], "n": 200, "steps": 20}
+  },
+
+  "evaluation": {
+    "_comment": "Protocol of the adaptive evaluation (Section 6.2 of the manuscript): 500 stratified images of the class-balanced test set drawn with seed 0 (identical to adaptive_evaluation), 20 forward passes per input for randomized models, attacked set = majority of clean passes correct, RA = pass-averaged accuracy under attack over all images.",
+    "test_seed": 0,
+    "n_attack": 500,
+    "eval_passes": 20,
+    "clean_passes": 10,
+    "batch_size": 64,
+    "eot": 10,
+    "pgd_steps": 100,
+    "pgd_step_factor": 2.5,
+    "apgd_steps": 100,
+    "apgd_restarts": 1,
+    "apgdt_target_classes": null,
+    "square_queries": 5000,
+    "fixed_projection_seed": 1000,
+    "reevaluate_worst_case": true
+  },
+
+  "attack_suites": {
+    "_comment": "Attack names: <ATTACK>[_<LOSS>][_EOT<m>][_R<restarts>][@<surrogate variant>]. Suites are validated against the 22-attack follow-up worst case of the released checkpoints by analysis/validate_core_suite.py (largest gap 0.13 pp for 'core_hybrid', 0.75 pp for 'sweep_hybrid').",
+    "core_det": ["APGD_CE", "APGD_DLR", "APGDT"],
+    "core_hybrid": ["APGD_CE_EOT", "APGD_DLR_EOT", "PGD_CE_EOT", "PGD_TARGET0_EOT",
+                    "APGD_CE@fixed", "APGD_DLR@fixed", "APGDT@fixed",
+                    "APGD_CE@backbone", "APGD_DLR@backbone", "APGDT@backbone", "PGD_CE@backbone", "PGD_TARGET0@backbone"],
+    "core_noisy_cnn": ["APGD_CE_EOT", "APGD_DLR_EOT", "PGD_CE_EOT",
+                       "APGD_CE@noiseoff", "APGD_DLR@noiseoff", "APGDT@noiseoff"],
+    "decomposition_noiseoff": ["APGD_CE_EOT", "APGD_CE@fixed", "APGD_DLR@fixed", "APGDT@fixed",
+                               "APGD_CE@backbone", "APGD_DLR@backbone", "APGDT@backbone"],
+    "sweep_det": ["APGD_CE", "APGDT"],
+    "sweep_hybrid": ["APGD_CE_EOT", "APGD_CE@fixed", "APGDT@fixed", "APGD_CE@backbone", "APGDT@backbone"],
+    "sweep_noisy_cnn": ["APGD_CE_EOT", "APGD_CE@noiseoff", "APGDT@noiseoff"],
+    "strengthen_released": ["APGD_CE_R3@fixeddiff", "APGD_DLR@fixeddiff", "APGDT_R3@fixeddiff",
+                            "APGD_CE_R3@backbone", "APGDT_R3@backbone",
+                            "APGDT_EOT5", "PGD_MARGIN_EOT", "PGD200_ALPHA0_EOT_R5"],
+    "strengthen_released_cnn": ["APGD_CE_R3", "APGDT_R3", "PGD_MARGIN"],
+    "_redesign": "Suites of the redesign plans (preregistration/redesign_plan.md): AutoAttack components (without FAB) on the deterministic redesigned models, plus transfers from their classical-only view.",
+    "robust_det": ["APGD_CE", "APGD_DLR", "APGDT", "SQUARE"],
+    "robust_transfer": ["APGD_CE", "APGDT"]
+  },
+
+  "arms": {
+    "_comment": "Trained-from-scratch model families. kind: cnn | hybrid. prior: circuit (QShield: closed-form circuit, random projection per call; identical to the PennyLane branch by Corollary 2a) | constant (mean of the circuit prior, input- and pass-independent) | uniform. alpha: dwm (the released dynamic weighting MLP) | global (one learned input-independent scalar). adv_training: PGD adversarial training at the dataset budget. qshield_overrides: per-arm changes of the 'qshield' block (circuit noise strength for the noise arms).",
+    "cnn":                {"kind": "cnn",    "input_noise": false, "adv_training": false},
+    "cnn_noise":          {"kind": "cnn",    "input_noise": true,  "adv_training": false},
+    "cnn_at":             {"kind": "cnn",    "input_noise": false, "adv_training": true},
+    "qshield":            {"kind": "hybrid", "topology": "Linear", "prior": "circuit",  "alpha": "dwm",    "input_noise": true,  "adv_training": false},
+    "qshield_nonoise":    {"kind": "hybrid", "topology": "Linear", "prior": "circuit",  "alpha": "dwm",    "input_noise": false, "adv_training": false},
+    "qshield_constprior": {"kind": "hybrid", "topology": "Linear", "prior": "constant", "alpha": "dwm",    "input_noise": true,  "adv_training": false},
+    "qshield_uniform":    {"kind": "hybrid", "topology": "Linear", "prior": "uniform",  "alpha": "dwm",    "input_noise": true,  "adv_training": false},
+    "qshield_globalalpha":{"kind": "hybrid", "topology": "Linear", "prior": "circuit",  "alpha": "global", "input_noise": true,  "adv_training": false},
+    "qshield_at":         {"kind": "hybrid", "topology": "Linear", "prior": "circuit",  "alpha": "dwm",    "input_noise": true,  "adv_training": true},
+    "qshield_none":       {"kind": "hybrid", "topology": "None",   "prior": "circuit",  "alpha": "dwm",    "input_noise": true,  "adv_training": false},
+    "qshield_star":       {"kind": "hybrid", "topology": "Star",   "prior": "circuit",  "alpha": "dwm",    "input_noise": true,  "adv_training": false},
+    "qshield_full":       {"kind": "hybrid", "topology": "Full",   "prior": "circuit",  "alpha": "dwm",    "input_noise": true,  "adv_training": false},
+    "qshield_noiseless":  {"kind": "hybrid", "topology": "Linear", "prior": "circuit",  "alpha": "dwm",    "input_noise": true,  "adv_training": false, "qshield_overrides": {"noise_strength": 0.0}},
+    "qshield_strongnoise":{"kind": "hybrid", "topology": "Linear", "prior": "circuit",  "alpha": "dwm",    "input_noise": true,  "adv_training": false, "qshield_overrides": {"noise_strength": 0.1}},
+
+    "_redesign": "Arms of the redesign plans (preregistration/redesign_plan.md, qshield_exp/redesign.py). hybrid_fix: the released architecture with readout pauli|probs and fusion residual|gated. headed: CIFAR-style ResNet-18 with head linear|quantum|fourier|mlp; adv_training true (PGD-AT) or 'trades'.",
+    "g1_fix":             {"kind": "hybrid_fix", "topology": "Linear", "readout": "pauli", "fusion": "residual", "input_noise": true, "adv_training": false},
+    "g1_resid_probs":     {"kind": "hybrid_fix", "topology": "Linear", "readout": "probs", "fusion": "residual", "input_noise": true, "adv_training": false},
+    "g1_gate_pauli":      {"kind": "hybrid_fix", "topology": "Linear", "readout": "pauli", "fusion": "gated",    "input_noise": true, "adv_training": false},
+    "g2_cnn_at":          {"kind": "headed", "head": "linear",  "adv_training": true},
+    "g2_qhead_at":        {"kind": "headed", "head": "quantum", "adv_training": true, "head_cfg": {"n_qubits": 6, "layers": 2, "angle_init_std": 1.0}},
+    "g2_fourier_at":      {"kind": "headed", "head": "fourier", "adv_training": true, "head_cfg": {"n_qubits": 6, "layers": 2, "angle_init_std": 1.0}},
+    "g2_mlp_at":          {"kind": "headed", "head": "mlp",     "adv_training": true, "head_cfg": {"n_qubits": 6, "layers": 2, "angle_init_std": 1.0}},
+    "g3_cnn_trades":      {"kind": "headed", "head": "linear",  "adv_training": "trades", "trades_beta": 6.0},
+    "g3_qhead_trades":    {"kind": "headed", "head": "quantum", "adv_training": "trades", "trades_beta": 6.0, "head_cfg": {"n_qubits": 6, "layers": 2, "angle_init_std": 1.0}}
+  },
+
+  "eps_sweep": {
+    "MNIST": [8, 16, 48, 64, 76],
+    "OrganAMNIST": [2, 4, 12, 16],
+    "CIFAR10": [1, 4, 8]
+  },
+
+  "provenance": {"n_subsets": 1000, "subset_seed": 2024},
+
+  "reported_clean_accuracy": {
+    "_comment": "Clean test accuracies (%) reported in the manuscript (benchmark evaluation, Fig. E6).",
+    "MNIST":       {"DNN": 97.09, "CNN": 99.15, "None": 98.21, "Linear": 98.88, "Star": 98.65, "Full": 99.06},
+    "OrganAMNIST": {"DNN": 63.89, "CNN": 89.20, "None": 84.31, "Linear": 87.94, "Star": 86.08, "Full": 85.85},
+    "CIFAR10":     {"DNN": 48.30, "CNN": 79.70, "None": 77.61, "Linear": 75.27, "Star": 79.53, "Full": 79.59}
+  }
+}
