@@ -1,0 +1,2090 @@
+{
+ "CIFAR10": {
+  "models": {
+   "CNN:deployed": {
+    "RA_old": 16.0,
+    "RA_merged": 15.8,
+    "RA_new_only": 16.0,
+    "drop_pp": 0.20000000000000018,
+    "RA_merged_class0": 18.0,
+    "RA_merged_other": 15.555555555555555,
+    "RA_old_class0": 18.0,
+    "wins": {
+     "old:PGD100": 308,
+     "old:PGD100_target0": 1,
+     "old:APGD": 15,
+     "old:APGDT": 2,
+     "APGDT_R3": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3",
+     "PGD_MARGIN"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 16.0,
+     "APGD_CE_R3": 16.8,
+     "PGD_MARGIN": 20.599999999999998
+    }
+   },
+   "None:deployed": {
+    "RA_old": 20.49,
+    "RA_merged": 20.32,
+    "RA_new_only": 20.75,
+    "drop_pp": 0.16999999999999793,
+    "RA_merged_class0": 27.800000000000004,
+    "RA_merged_other": 19.488888888888887,
+    "RA_old_class0": 28.000000000000004,
+    "wins": {
+     "old:paper_PGD": 237,
+     "old:paper_APGD": 7,
+     "old:PGD100_EOT10": 11,
+     "old:PGD100_target0_EOT10": 2,
+     "old:PGD100_alpha_EOT10": 1,
+     "old:APGD_EOT10": 18,
+     "old:APGD_DLR_EOT10": 8,
+     "old:APGD@fixed_noiseoff": 5,
+     "old:APGDT@fixed_noiseoff": 3,
+     "old:PGD100@backbone_noiseoff": 1,
+     "APGDT_EOT5": 7,
+     "APGD_CE_R3@fixeddiff": 1,
+     "APGD_DLR@fixeddiff": 1,
+     "PGD_MARGIN_EOT": 1
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 23.95,
+     "APGDT_R3@backbone": 30.65,
+     "APGDT_R3@fixeddiff": 25.339999999999996,
+     "APGD_CE_R3@backbone": 28.96,
+     "APGD_CE_R3@fixeddiff": 23.369999999999997,
+     "APGD_DLR@fixeddiff": 29.619999999999997,
+     "PGD200_ALPHA0_EOT_R5": 73.75,
+     "PGD_MARGIN_EOT": 24.889999999999997
+    }
+   },
+   "None:noiseoff": {
+    "RA_old": 18.3,
+    "RA_merged": 17.96,
+    "RA_new_only": 18.0,
+    "drop_pp": 0.33999999999999864,
+    "RA_merged_class0": 24.2,
+    "RA_merged_other": 17.266666666666666,
+    "RA_old_class0": 26.8,
+    "wins": {
+     "old:paper_PGD": 274,
+     "old:paper_APGD": 3,
+     "old:PGD100_EOT10": 4,
+     "old:PGD100_alpha@fixed_noiseoff": 1,
+     "old:APGD@fixed_noiseoff": 8,
+     "old:APGD_DLR@fixed_noiseoff": 2,
+     "old:APGDT@fixed_noiseoff": 5,
+     "APGDT_R3@backbone": 1,
+     "APGDT_R3@fixeddiff": 3,
+     "APGD_DLR@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 25.41,
+     "APGDT_R3@fixeddiff": 18.5,
+     "APGD_CE_R3@backbone": 25.8,
+     "APGD_CE_R3@fixeddiff": 19.75,
+     "APGD_DLR@fixeddiff": 23.16
+    }
+   },
+   "None:fixeddiff": {
+    "RA_old": 18.0,
+    "RA_merged": 17.8,
+    "RA_new_only": 17.8,
+    "drop_pp": 0.20000000000000018,
+    "RA_merged_class0": 24.0,
+    "RA_merged_other": 17.11111111111111,
+    "RA_old_class0": 26.0,
+    "wins": {
+     "old:PGD100": 284,
+     "old:APGD": 13,
+     "old:APGD_DLR": 2,
+     "old:APGDT": 3,
+     "APGDT_R3": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 18.0,
+     "APGDT_R3@backbone": 25.4,
+     "APGD_CE_R3": 19.400000000000002,
+     "APGD_CE_R3@backbone": 25.8,
+     "APGD_DLR": 22.8
+    }
+   },
+   "None:backbone": {
+    "RA_old": 16.6,
+    "RA_merged": 16.6,
+    "RA_new_only": 16.6,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 18.444444444444443,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 260,
+     "old:APGD": 7,
+     "old:APGD_DLR": 1,
+     "old:APGDT": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 16.6,
+     "APGD_CE_R3": 17.0
+    }
+   },
+   "Linear:deployed": {
+    "RA_old": 24.830000000000002,
+    "RA_merged": 24.62,
+    "RA_new_only": 24.85,
+    "drop_pp": 0.21000000000000185,
+    "RA_merged_class0": 20.8,
+    "RA_merged_other": 25.044444444444448,
+    "RA_old_class0": 21.400000000000002,
+    "wins": {
+     "old:paper_PGD": 221,
+     "old:paper_APGD": 3,
+     "old:PGD100_EOT10": 12,
+     "old:PGD100_alpha_EOT10": 2,
+     "old:APGD_EOT10": 14,
+     "old:APGD_DLR_EOT10": 4,
+     "old:APGD_DLR@fixed_noiseoff": 1,
+     "old:APGDT@fixed_noiseoff": 2,
+     "old:APGD@backbone_noiseoff": 2,
+     "old:APGDT@backbone_noiseoff": 1,
+     "APGDT_EOT5": 3,
+     "APGDT_R3@backbone": 2,
+     "APGDT_R3@fixeddiff": 3,
+     "APGD_CE_R3@backbone": 1,
+     "PGD_MARGIN_EOT": 2
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 27.279999999999994,
+     "APGDT_R3@backbone": 34.57999999999999,
+     "APGDT_R3@fixeddiff": 29.460000000000004,
+     "APGD_CE_R3@backbone": 32.82,
+     "APGD_CE_R3@fixeddiff": 27.040000000000003,
+     "APGD_DLR@fixeddiff": 31.639999999999997,
+     "PGD200_ALPHA0_EOT_R5": 75.91,
+     "PGD_MARGIN_EOT": 28.660000000000004
+    }
+   },
+   "Linear:noiseoff": {
+    "RA_old": 22.99,
+    "RA_merged": 22.45,
+    "RA_new_only": 22.6,
+    "drop_pp": 0.5399999999999988,
+    "RA_merged_class0": 16.5,
+    "RA_merged_other": 23.11111111111111,
+    "RA_old_class0": 17.9,
+    "wins": {
+     "old:paper_PGD": 247,
+     "old:paper_APGD": 6,
+     "old:PGD100_EOT10": 3,
+     "old:PGD100@fixed_noiseoff": 2,
+     "old:PGD100_target0@fixed_noiseoff": 1,
+     "old:APGD@fixed_noiseoff": 4,
+     "old:APGD_DLR@fixed_noiseoff": 1,
+     "old:APGDT@fixed_noiseoff": 2,
+     "APGDT_R3@fixeddiff": 1,
+     "APGD_CE_R3@backbone": 1,
+     "APGD_DLR@fixeddiff": 2
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 30.349999999999998,
+     "APGDT_R3@fixeddiff": 23.539999999999996,
+     "APGD_CE_R3@backbone": 30.260000000000005,
+     "APGD_CE_R3@fixeddiff": 23.96,
+     "APGD_DLR@fixeddiff": 26.76
+    }
+   },
+   "Linear:fixeddiff": {
+    "RA_old": 22.8,
+    "RA_merged": 22.400000000000002,
+    "RA_new_only": 22.400000000000002,
+    "drop_pp": 0.40000000000000036,
+    "RA_merged_class0": 16.0,
+    "RA_merged_other": 23.11111111111111,
+    "RA_old_class0": 20.0,
+    "wins": {
+     "old:PGD100": 258,
+     "old:PGD100_target0": 1,
+     "old:APGD": 8,
+     "old:APGD@backbone_noiseoff": 1,
+     "old:APGDT@backbone_noiseoff": 1,
+     "APGDT_R3": 1,
+     "APGD_DLR": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 23.0,
+     "APGDT_R3@backbone": 30.599999999999998,
+     "APGD_CE_R3": 23.799999999999997,
+     "APGD_CE_R3@backbone": 30.4,
+     "APGD_DLR": 26.400000000000002
+    }
+   },
+   "Linear:backbone": {
+    "RA_old": 22.6,
+    "RA_merged": 22.6,
+    "RA_new_only": 22.6,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 25.11111111111111,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 229,
+     "old:APGD": 7,
+     "old:APGDT": 2
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 22.8,
+     "APGD_CE_R3": 22.8
+    }
+   },
+   "Star:deployed": {
+    "RA_old": 23.380000000000003,
+    "RA_merged": 23.109999999999996,
+    "RA_new_only": 23.400000000000002,
+    "drop_pp": 0.27000000000000357,
+    "RA_merged_class0": 9.6,
+    "RA_merged_other": 24.61111111111111,
+    "RA_old_class0": 9.7,
+    "wins": {
+     "old:paper_PGD": 260,
+     "old:paper_APGD": 3,
+     "old:PGD100_EOT10": 13,
+     "old:PGD100_target0_EOT10": 2,
+     "old:PGD100_alpha_EOT10": 1,
+     "old:APGD_EOT10": 16,
+     "old:APGD_DLR_EOT10": 2,
+     "old:APGD@fixed_noiseoff": 2,
+     "old:PGD100@backbone_noiseoff": 1,
+     "old:APGD@backbone_noiseoff": 1,
+     "old:APGD_DLR@backbone_noiseoff": 1,
+     "APGDT_EOT5": 10,
+     "APGDT_R3@backbone": 1,
+     "APGD_CE_R3@backbone": 1,
+     "APGD_DLR@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 26.75,
+     "APGDT_R3@backbone": 33.68,
+     "APGDT_R3@fixeddiff": 27.1,
+     "APGD_CE_R3@backbone": 31.8,
+     "APGD_CE_R3@fixeddiff": 25.809999999999995,
+     "APGD_DLR@fixeddiff": 31.639999999999997,
+     "PGD200_ALPHA0_EOT_R5": 74.97,
+     "PGD_MARGIN_EOT": 26.430000000000003
+    }
+   },
+   "Star:noiseoff": {
+    "RA_old": 20.369999999999997,
+    "RA_merged": 20.080000000000002,
+    "RA_new_only": 20.26,
+    "drop_pp": 0.2899999999999986,
+    "RA_merged_class0": 6.7,
+    "RA_merged_other": 21.566666666666666,
+    "RA_old_class0": 8.7,
+    "wins": {
+     "old:paper_PGD": 283,
+     "old:paper_APGD": 15,
+     "old:PGD100_EOT10": 1,
+     "old:APGD@fixed_noiseoff": 12,
+     "old:APGDT@fixed_noiseoff": 3,
+     "APGDT_R3@fixeddiff": 1,
+     "APGD_CE_R3@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 28.32,
+     "APGDT_R3@fixeddiff": 20.51,
+     "APGD_CE_R3@backbone": 28.320000000000007,
+     "APGD_CE_R3@fixeddiff": 21.689999999999998,
+     "APGD_DLR@fixeddiff": 28.470000000000002
+    }
+   },
+   "Star:fixeddiff": {
+    "RA_old": 20.0,
+    "RA_merged": 20.0,
+    "RA_new_only": 20.200000000000003,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 6.0,
+    "RA_merged_other": 21.555555555555557,
+    "RA_old_class0": 6.0,
+    "wins": {
+     "old:PGD100": 291,
+     "old:PGD100_target0": 3,
+     "old:APGD": 18,
+     "old:APGDT": 4,
+     "old:PGD100@backbone_noiseoff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 20.200000000000003,
+     "APGDT_R3@backbone": 28.4,
+     "APGD_CE_R3": 21.6,
+     "APGD_CE_R3@backbone": 28.4,
+     "APGD_DLR": 28.199999999999996
+    }
+   },
+   "Star:backbone": {
+    "RA_old": 20.0,
+    "RA_merged": 20.0,
+    "RA_new_only": 20.0,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 22.22222222222222,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 265,
+     "old:APGD": 16,
+     "old:APGDT": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 20.0,
+     "APGD_CE_R3": 20.200000000000003
+    }
+   },
+   "Full:deployed": {
+    "RA_old": 24.04,
+    "RA_merged": 23.830000000000002,
+    "RA_new_only": 24.25,
+    "drop_pp": 0.2099999999999963,
+    "RA_merged_class0": 25.8,
+    "RA_merged_other": 23.61111111111111,
+    "RA_old_class0": 26.6,
+    "wins": {
+     "old:paper_PGD": 243,
+     "old:paper_APGD": 4,
+     "old:PGD100_EOT10": 12,
+     "old:PGD100_target0_EOT10": 1,
+     "old:PGD100_alpha_EOT10": 2,
+     "old:APGD_EOT10": 11,
+     "old:APGD_DLR_EOT10": 6,
+     "old:APGD@fixed_noiseoff": 1,
+     "old:APGDT@fixed_noiseoff": 2,
+     "old:APGD@backbone_noiseoff": 1,
+     "old:APGDT@backbone_noiseoff": 4,
+     "APGDT_EOT5": 4,
+     "APGDT_R3@backbone": 1,
+     "APGD_CE_R3@fixeddiff": 1,
+     "PGD_MARGIN_EOT": 1
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 27.63,
+     "APGDT_R3@backbone": 33.7,
+     "APGDT_R3@fixeddiff": 28.67,
+     "APGD_CE_R3@backbone": 31.75,
+     "APGD_CE_R3@fixeddiff": 25.95,
+     "APGD_DLR@fixeddiff": 33.43,
+     "PGD200_ALPHA0_EOT_R5": 73.75999999999999,
+     "PGD_MARGIN_EOT": 28.01
+    }
+   },
+   "Full:noiseoff": {
+    "RA_old": 21.669999999999998,
+    "RA_merged": 21.430000000000003,
+    "RA_new_only": 21.569999999999997,
+    "drop_pp": 0.23999999999999577,
+    "RA_merged_class0": 22.0,
+    "RA_merged_other": 21.366666666666667,
+    "RA_old_class0": 22.0,
+    "wins": {
+     "old:paper_PGD": 265,
+     "old:paper_APGD": 7,
+     "old:PGD100_EOT10": 3,
+     "old:PGD100@fixed_noiseoff": 1,
+     "old:PGD100_target0@fixed_noiseoff": 1,
+     "old:APGD@fixed_noiseoff": 5,
+     "old:APGD_DLR@fixed_noiseoff": 1,
+     "old:APGDT@fixed_noiseoff": 6,
+     "APGDT_R3@backbone": 1,
+     "APGD_CE_R3@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 28.970000000000006,
+     "APGDT_R3@fixeddiff": 22.360000000000003,
+     "APGD_CE_R3@backbone": 28.78,
+     "APGD_CE_R3@fixeddiff": 22.86,
+     "APGD_DLR@fixeddiff": 29.049999999999997
+    }
+   },
+   "Full:fixeddiff": {
+    "RA_old": 21.4,
+    "RA_merged": 21.4,
+    "RA_new_only": 21.4,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 22.0,
+    "RA_merged_other": 21.333333333333336,
+    "RA_old_class0": 22.0,
+    "wins": {
+     "old:PGD100": 274,
+     "old:APGD": 9,
+     "old:APGD_DLR": 1,
+     "old:APGDT": 5,
+     "old:APGDT@backbone_noiseoff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 22.0,
+     "APGDT_R3@backbone": 28.799999999999997,
+     "APGD_CE_R3": 22.6,
+     "APGD_CE_R3@backbone": 28.599999999999998,
+     "APGD_DLR": 28.799999999999997
+    }
+   },
+   "Full:backbone": {
+    "RA_old": 20.8,
+    "RA_merged": 20.8,
+    "RA_new_only": 20.8,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 23.11111111111111,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 254,
+     "old:APGD": 11,
+     "old:APGD_DLR": 2,
+     "old:APGDT": 2
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 20.8,
+     "APGD_CE_R3": 21.6
+    }
+   }
+  },
+  "decomposition": {
+   "None:total": [
+    4.5200000000000005,
+    1.2897500000000002,
+    7.8599999999999985
+   ],
+   "Linear:total": [
+    8.82,
+    5.2700000000000005,
+    12.39
+   ],
+   "Star:total": [
+    7.310000000000001,
+    4.069999999999999,
+    10.53
+   ],
+   "Full:total": [
+    8.030000000000001,
+    4.99,
+    11.190249999999995
+   ],
+   "mean:total": [
+    7.17,
+    4.6274999999999995,
+    9.7525625
+   ],
+   "None:(i) backbone": [
+    0.8,
+    -2.4,
+    4.0
+   ],
+   "Linear:(i) backbone": [
+    6.800000000000001,
+    3.0,
+    10.6
+   ],
+   "Star:(i) backbone": [
+    4.2,
+    0.8,
+    7.6
+   ],
+   "Full:(i) backbone": [
+    5.0,
+    1.7999999999999998,
+    8.200000000000001
+   ],
+   "mean:(i) backbone": [
+    4.2,
+    1.35,
+    6.950000000000001
+   ],
+   "None:(ii) fusion, fixed": [
+    1.2,
+    -0.4,
+    3.0
+   ],
+   "Linear:(ii) fusion, fixed": [
+    -0.2,
+    -1.7999999999999998,
+    1.4000000000000001
+   ],
+   "Star:(ii) fusion, fixed": [
+    0.0,
+    -1.0,
+    1.0
+   ],
+   "Full:(ii) fusion, fixed": [
+    0.6,
+    -1.0,
+    2.1999999999999997
+   ],
+   "mean:(ii) fusion, fixed": [
+    0.4,
+    -0.5499999999999999,
+    1.4500000000000002
+   ],
+   "None:(iii) random projection": [
+    0.16,
+    0.0,
+    0.4
+   ],
+   "Linear:(iii) random projection": [
+    0.05,
+    0.0,
+    0.14
+   ],
+   "Star:(iii) random projection": [
+    0.07999999999999999,
+    0.0,
+    0.22999999999999998
+   ],
+   "Full:(iii) random projection": [
+    0.03,
+    0.0,
+    0.08999999999999998
+   ],
+   "mean:(iii) random projection": [
+    0.08,
+    0.0225,
+    0.155
+   ],
+   "None:(iv) input noise": [
+    2.3600000000000003,
+    1.36,
+    3.5000000000000004
+   ],
+   "Linear:(iv) input noise": [
+    2.17,
+    1.19,
+    3.29
+   ],
+   "Star:(iv) input noise": [
+    3.0300000000000002,
+    1.8399999999999999,
+    4.32
+   ],
+   "Full:(iv) input noise": [
+    2.4,
+    1.35,
+    3.62
+   ],
+   "mean:(iv) input noise": [
+    2.4899999999999998,
+    1.8875,
+    3.1424999999999996
+   ]
+  }
+ },
+ "OrganAMNIST": {
+  "models": {
+   "CNN:deployed": {
+    "RA_old": 24.6,
+    "RA_merged": 24.4,
+    "RA_new_only": 24.4,
+    "drop_pp": 0.20000000000000018,
+    "RA_merged_class0": 6.521739130434782,
+    "RA_merged_other": 26.21145374449339,
+    "RA_old_class0": 6.521739130434782,
+    "wins": {
+     "old:PGD100": 309,
+     "old:PGD100_target0": 2,
+     "old:APGD": 13,
+     "old:APGDT": 2,
+     "APGDT_R3": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3",
+     "PGD_MARGIN"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 24.4,
+     "APGD_CE_R3": 24.8,
+     "PGD_MARGIN": 28.799999999999997
+    }
+   },
+   "None:deployed": {
+    "RA_old": 25.2,
+    "RA_merged": 25.16,
+    "RA_new_only": 25.310000000000006,
+    "drop_pp": 0.040000000000001146,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 27.70925110132158,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:paper_PGD": 257,
+     "old:paper_APGD": 8,
+     "old:PGD100_EOT10": 2,
+     "old:PGD100_alpha_EOT10": 1,
+     "old:APGD_EOT10": 15,
+     "old:APGD_DLR_EOT10": 3,
+     "old:APGD@fixed_noiseoff": 2,
+     "old:APGD_DLR@fixed_noiseoff": 1,
+     "old:APGDT@fixed_noiseoff": 1,
+     "APGDT_R3@backbone": 1,
+     "APGDT_R3@fixeddiff": 2,
+     "APGD_CE_R3@backbone": 1
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 28.84,
+     "APGDT_R3@backbone": 34.07999999999999,
+     "APGDT_R3@fixeddiff": 27.689999999999998,
+     "APGD_CE_R3@backbone": 31.900000000000002,
+     "APGD_CE_R3@fixeddiff": 26.419999999999998,
+     "APGD_DLR@fixeddiff": 44.489999999999995,
+     "PGD200_ALPHA0_EOT_R5": 75.84,
+     "PGD_MARGIN_EOT": 28.99
+    }
+   },
+   "None:noiseoff": {
+    "RA_old": 24.69,
+    "RA_merged": 24.39,
+    "RA_new_only": 24.39,
+    "drop_pp": 0.30000000000000027,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 26.86123348017621,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:paper_PGD": 266,
+     "old:paper_APGD": 11,
+     "old:PGD100@fixed_noiseoff": 2,
+     "old:APGD@fixed_noiseoff": 7,
+     "old:APGD_DLR@fixed_noiseoff": 1,
+     "old:APGDT@fixed_noiseoff": 2,
+     "APGDT_R3@backbone": 1,
+     "APGD_CE_R3@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 32.06,
+     "APGDT_R3@fixeddiff": 25.430000000000003,
+     "APGD_CE_R3@backbone": 30.660000000000004,
+     "APGD_CE_R3@fixeddiff": 25.1,
+     "APGD_DLR@fixeddiff": 43.660000000000004
+    }
+   },
+   "None:fixeddiff": {
+    "RA_old": 24.2,
+    "RA_merged": 24.2,
+    "RA_new_only": 24.2,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 26.651982378854626,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 273,
+     "old:PGD100_target0": 1,
+     "old:APGD": 13,
+     "old:APGD_DLR": 1,
+     "old:APGDT": 2,
+     "old:APGD@backbone_noiseoff": 1,
+     "old:APGDT@backbone_noiseoff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 25.2,
+     "APGDT_R3@backbone": 32.0,
+     "APGD_CE_R3": 25.0,
+     "APGD_CE_R3@backbone": 30.8,
+     "APGD_DLR": 43.6
+    }
+   },
+   "None:backbone": {
+    "RA_old": 25.0,
+    "RA_merged": 24.6,
+    "RA_new_only": 24.6,
+    "drop_pp": 0.40000000000000036,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 27.09251101321586,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 248,
+     "old:APGD": 13,
+     "old:APGD_DLR": 4,
+     "old:APGDT": 3,
+     "APGDT_R3": 2
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 25.2,
+     "APGD_CE_R3": 25.8
+    }
+   },
+   "Linear:deployed": {
+    "RA_old": 25.95,
+    "RA_merged": 25.6,
+    "RA_new_only": 25.679999999999996,
+    "drop_pp": 0.3500000000000003,
+    "RA_merged_class0": 5.108695652173913,
+    "RA_merged_other": 27.676211453744493,
+    "RA_old_class0": 6.521739130434782,
+    "wins": {
+     "old:paper_PGD": 237,
+     "old:paper_APGD": 13,
+     "old:PGD100_EOT10": 8,
+     "old:APGD_EOT10": 10,
+     "old:PGD100@fixed_noiseoff": 1,
+     "old:APGD@fixed_noiseoff": 9,
+     "old:APGDT@fixed_noiseoff": 23,
+     "old:PGD100_target0@backbone_noiseoff": 1,
+     "old:APGD@backbone_noiseoff": 2,
+     "old:APGDT@backbone_noiseoff": 3,
+     "APGDT_EOT5": 3,
+     "APGDT_R3@backbone": 1,
+     "APGDT_R3@fixeddiff": 3,
+     "APGD_CE_R3@backbone": 1
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 29.09,
+     "APGDT_R3@backbone": 36.39,
+     "APGDT_R3@fixeddiff": 27.41,
+     "APGD_CE_R3@backbone": 35.470000000000006,
+     "APGD_CE_R3@fixeddiff": 32.02,
+     "APGD_DLR@fixeddiff": 52.57000000000001,
+     "PGD200_ALPHA0_EOT_R5": 80.72,
+     "PGD_MARGIN_EOT": 46.089999999999996
+    }
+   },
+   "Linear:noiseoff": {
+    "RA_old": 25.080000000000002,
+    "RA_merged": 24.6,
+    "RA_new_only": 24.689999999999998,
+    "drop_pp": 0.48000000000000265,
+    "RA_merged_class0": 6.521739130434782,
+    "RA_merged_other": 26.431718061674008,
+    "RA_old_class0": 6.521739130434782,
+    "wins": {
+     "old:paper_PGD": 244,
+     "old:paper_APGD": 12,
+     "old:PGD100_EOT10": 3,
+     "old:PGD100@fixed_noiseoff": 2,
+     "old:PGD100_target0@fixed_noiseoff": 1,
+     "old:APGD@fixed_noiseoff": 21,
+     "old:APGDT@fixed_noiseoff": 29,
+     "APGDT_R3@backbone": 2,
+     "APGDT_R3@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 33.339999999999996,
+     "APGDT_R3@fixeddiff": 25.35,
+     "APGD_CE_R3@backbone": 34.5,
+     "APGD_CE_R3@fixeddiff": 31.339999999999996,
+     "APGD_DLR@fixeddiff": 52.400000000000006
+    }
+   },
+   "Linear:fixeddiff": {
+    "RA_old": 24.8,
+    "RA_merged": 24.6,
+    "RA_new_only": 24.8,
+    "drop_pp": 0.20000000000000018,
+    "RA_merged_class0": 6.521739130434782,
+    "RA_merged_other": 26.431718061674008,
+    "RA_old_class0": 6.521739130434782,
+    "wins": {
+     "old:PGD100": 249,
+     "old:PGD100_target0": 1,
+     "old:APGD": 28,
+     "old:APGDT": 36,
+     "old:PGD100_target0@backbone_noiseoff": 1,
+     "APGDT_R3": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 25.4,
+     "APGDT_R3@backbone": 33.6,
+     "APGD_CE_R3": 31.2,
+     "APGD_CE_R3@backbone": 34.599999999999994,
+     "APGD_DLR": 52.400000000000006
+    }
+   },
+   "Linear:backbone": {
+    "RA_old": 25.0,
+    "RA_merged": 24.6,
+    "RA_new_only": 24.6,
+    "drop_pp": 0.40000000000000036,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 27.09251101321586,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 258,
+     "old:APGD": 12,
+     "old:APGD_DLR": 2,
+     "old:APGDT": 4,
+     "APGDT_R3": 1,
+     "APGD_CE_R3": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 24.8,
+     "APGD_CE_R3": 26.0
+    }
+   },
+   "Star:deployed": {
+    "RA_old": 33.4,
+    "RA_merged": 33.239999999999995,
+    "RA_new_only": 33.25,
+    "drop_pp": 0.16000000000000458,
+    "RA_merged_class0": 2.1739130434782608,
+    "RA_merged_other": 36.38766519823788,
+    "RA_old_class0": 2.1739130434782608,
+    "wins": {
+     "old:paper_PGD": 228,
+     "old:paper_APGD": 11,
+     "old:PGD100_EOT10": 5,
+     "old:PGD100_target0_EOT10": 2,
+     "old:PGD100_alpha_EOT10": 2,
+     "old:APGD_EOT10": 12,
+     "old:APGD_DLR_EOT10": 5,
+     "old:APGD@fixed_noiseoff": 2,
+     "old:APGDT@fixed_noiseoff": 2,
+     "old:APGD@backbone_noiseoff": 4,
+     "old:APGDT@backbone_noiseoff": 1,
+     "APGDT_EOT5": 3,
+     "APGDT_R3@backbone": 2
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 35.24,
+     "APGDT_R3@backbone": 42.230000000000004,
+     "APGDT_R3@fixeddiff": 35.16,
+     "APGD_CE_R3@backbone": 41.02,
+     "APGD_CE_R3@fixeddiff": 35.73,
+     "APGD_DLR@fixeddiff": 49.8,
+     "PGD200_ALPHA0_EOT_R5": 81.49,
+     "PGD_MARGIN_EOT": 41.19
+    }
+   },
+   "Star:noiseoff": {
+    "RA_old": 33.22,
+    "RA_merged": 32.57,
+    "RA_new_only": 32.589999999999996,
+    "drop_pp": 0.6500000000000006,
+    "RA_merged_class0": 2.1739130434782608,
+    "RA_merged_other": 35.64977973568282,
+    "RA_old_class0": 7.717391304347826,
+    "wins": {
+     "old:paper_PGD": 241,
+     "old:paper_APGD": 11,
+     "old:PGD100@fixed_noiseoff": 1,
+     "old:PGD100_alpha@fixed_noiseoff": 2,
+     "old:APGD@fixed_noiseoff": 12,
+     "old:APGDT@fixed_noiseoff": 6,
+     "APGDT_R3@backbone": 1,
+     "APGDT_R3@fixeddiff": 2,
+     "APGD_CE_R3@backbone": 2
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 41.07999999999999,
+     "APGDT_R3@fixeddiff": 33.650000000000006,
+     "APGD_CE_R3@backbone": 40.08,
+     "APGD_CE_R3@fixeddiff": 34.96,
+     "APGD_DLR@fixeddiff": 49.57
+    }
+   },
+   "Star:fixeddiff": {
+    "RA_old": 32.6,
+    "RA_merged": 32.6,
+    "RA_new_only": 32.6,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 2.1739130434782608,
+    "RA_merged_other": 35.68281938325991,
+    "RA_old_class0": 2.1739130434782608,
+    "wins": {
+     "old:PGD100": 248,
+     "old:PGD100_target0": 1,
+     "old:PGD100_alpha": 2,
+     "old:APGD": 17,
+     "old:APGDT": 6,
+     "old:PGD100@backbone_noiseoff": 1,
+     "old:APGD@backbone_noiseoff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 33.4,
+     "APGDT_R3@backbone": 41.199999999999996,
+     "APGD_CE_R3": 34.8,
+     "APGD_CE_R3@backbone": 40.2,
+     "APGD_DLR": 49.4
+    }
+   },
+   "Star:backbone": {
+    "RA_old": 33.0,
+    "RA_merged": 33.0,
+    "RA_new_only": 33.0,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 36.34361233480176,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 234,
+     "old:PGD100_target0": 2,
+     "old:APGD": 11,
+     "old:APGD_DLR": 1,
+     "old:APGDT": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 33.0,
+     "APGD_CE_R3": 33.4
+    }
+   },
+   "Full:deployed": {
+    "RA_old": 28.139999999999997,
+    "RA_merged": 28.02,
+    "RA_new_only": 28.370000000000005,
+    "drop_pp": 0.11999999999999789,
+    "RA_merged_class0": 17.5,
+    "RA_merged_other": 29.085903083700444,
+    "RA_old_class0": 17.934782608695652,
+    "wins": {
+     "old:paper_PGD": 237,
+     "old:paper_APGD": 3,
+     "old:PGD100_EOT10": 12,
+     "old:PGD100_alpha_EOT10": 1,
+     "old:APGD_EOT10": 11,
+     "old:APGD_DLR_EOT10": 1,
+     "old:PGD100@fixed_noiseoff": 1,
+     "old:APGD@fixed_noiseoff": 4,
+     "old:APGDT@fixed_noiseoff": 10,
+     "old:PGD100@backbone_noiseoff": 2,
+     "old:APGD_DLR@backbone_noiseoff": 1,
+     "APGDT_EOT5": 4,
+     "APGD_CE_R3@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 30.380000000000003,
+     "APGDT_R3@backbone": 36.25,
+     "APGDT_R3@fixeddiff": 29.240000000000006,
+     "APGD_CE_R3@backbone": 35.559999999999995,
+     "APGD_CE_R3@fixeddiff": 33.32,
+     "APGD_DLR@fixeddiff": 52.33,
+     "PGD200_ALPHA0_EOT_R5": 78.73,
+     "PGD_MARGIN_EOT": 43.74
+    }
+   },
+   "Full:noiseoff": {
+    "RA_old": 27.439999999999998,
+    "RA_merged": 27.04,
+    "RA_new_only": 27.200000000000003,
+    "drop_pp": 0.40000000000000036,
+    "RA_merged_class0": 15.65217391304348,
+    "RA_merged_other": 28.193832599118945,
+    "RA_old_class0": 15.65217391304348,
+    "wins": {
+     "old:paper_PGD": 250,
+     "old:paper_APGD": 8,
+     "old:PGD100_EOT10": 4,
+     "old:APGD@fixed_noiseoff": 12,
+     "old:APGDT@fixed_noiseoff": 15,
+     "APGDT_R3@backbone": 1,
+     "APGD_CE_R3@backbone": 1
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 34.31,
+     "APGDT_R3@fixeddiff": 27.26,
+     "APGD_CE_R3@backbone": 33.98,
+     "APGD_CE_R3@fixeddiff": 32.26,
+     "APGD_DLR@fixeddiff": 51.5
+    }
+   },
+   "Full:fixeddiff": {
+    "RA_old": 27.0,
+    "RA_merged": 27.0,
+    "RA_new_only": 27.200000000000003,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 15.217391304347828,
+    "RA_merged_other": 28.193832599118945,
+    "RA_old_class0": 15.217391304347828,
+    "wins": {
+     "old:PGD100": 257,
+     "old:PGD100_target0": 1,
+     "old:APGD": 15,
+     "old:APGDT": 16,
+     "old:APGD@backbone_noiseoff": 2
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 27.200000000000003,
+     "APGDT_R3@backbone": 34.2,
+     "APGD_CE_R3": 32.2,
+     "APGD_CE_R3@backbone": 34.0,
+     "APGD_DLR": 51.4
+    }
+   },
+   "Full:backbone": {
+    "RA_old": 25.8,
+    "RA_merged": 25.8,
+    "RA_new_only": 25.8,
+    "drop_pp": 0.0,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 28.41409691629956,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 246,
+     "old:APGD": 12,
+     "old:APGDT": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 26.0,
+     "APGD_CE_R3": 25.8
+    }
+   }
+  },
+  "decomposition": {
+   "None:total": [
+    0.7600000000000001,
+    -2.41,
+    4.02
+   ],
+   "Linear:total": [
+    1.2,
+    -1.6300000000000001,
+    4.05
+   ],
+   "Star:total": [
+    8.84,
+    5.220000000000001,
+    12.6
+   ],
+   "Full:total": [
+    3.62,
+    0.40950000000000025,
+    6.78
+   ],
+   "mean:total": [
+    3.605,
+    1.2973750000000002,
+    5.9150624999999994
+   ],
+   "None:(i) backbone": [
+    0.2,
+    -3.0,
+    3.4000000000000004
+   ],
+   "Linear:(i) backbone": [
+    0.2,
+    -2.6,
+    3.0
+   ],
+   "Star:(i) backbone": [
+    8.6,
+    5.0,
+    12.4
+   ],
+   "Full:(i) backbone": [
+    1.4000000000000001,
+    -1.6,
+    4.3999999999999995
+   ],
+   "mean:(i) backbone": [
+    2.6,
+    0.3,
+    4.95
+   ],
+   "None:(ii) fusion, fixed": [
+    -0.4,
+    -1.0,
+    0.0
+   ],
+   "Linear:(ii) fusion, fixed": [
+    0.0,
+    -1.0,
+    1.0
+   ],
+   "Star:(ii) fusion, fixed": [
+    -0.4,
+    -1.6,
+    0.6
+   ],
+   "Full:(ii) fusion, fixed": [
+    1.2,
+    0.2,
+    2.4
+   ],
+   "mean:(ii) fusion, fixed": [
+    0.1,
+    -0.44999999999999996,
+    0.65
+   ],
+   "None:(iii) random projection": [
+    0.19,
+    0.0,
+    0.48
+   ],
+   "Linear:(iii) random projection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Star:(iii) random projection": [
+    -0.02999999999999998,
+    -0.33,
+    0.29000000000000004
+   ],
+   "Full:(iii) random projection": [
+    0.04,
+    0.0,
+    0.12000000000000001
+   ],
+   "mean:(iii) random projection": [
+    0.05,
+    -0.0475,
+    0.1575
+   ],
+   "None:(iv) input noise": [
+    0.7700000000000001,
+    0.27,
+    1.37
+   ],
+   "Linear:(iv) input noise": [
+    1.0,
+    0.22999999999999998,
+    1.86
+   ],
+   "Star:(iv) input noise": [
+    0.6699999999999999,
+    0.21999999999999997,
+    1.2399999999999998
+   ],
+   "Full:(iv) input noise": [
+    0.9800000000000001,
+    0.32,
+    1.79
+   ],
+   "mean:(iv) input noise": [
+    0.855,
+    0.5475,
+    1.1800000000000002
+   ]
+  }
+ },
+ "MNIST": {
+  "models": {
+   "CNN:deployed": {
+    "RA_old": 3.4000000000000004,
+    "RA_merged": 3.0,
+    "RA_new_only": 3.0,
+    "drop_pp": 0.40000000000000036,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 3.3333333333333335,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 449,
+     "old:PGD100_target0": 4,
+     "old:APGD": 16,
+     "old:APGDT": 5,
+     "APGDT_R3": 2
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3",
+     "PGD_MARGIN"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 3.0,
+     "APGD_CE_R3": 5.2,
+     "PGD_MARGIN": 12.6
+    }
+   },
+   "None:deployed": {
+    "RA_old": 7.000000000000001,
+    "RA_merged": 6.890000000000001,
+    "RA_new_only": 7.21,
+    "drop_pp": 0.11000000000000038,
+    "RA_merged_class0": 40.4,
+    "RA_merged_other": 3.166666666666666,
+    "RA_old_class0": 41.300000000000004,
+    "wins": {
+     "old:paper_PGD": 210,
+     "old:paper_APGD": 182,
+     "old:PGD100_EOT10": 30,
+     "old:PGD100_alpha_EOT10": 1,
+     "old:APGD_EOT10": 10,
+     "old:APGD_DLR_EOT10": 4,
+     "old:APGD@fixed_noiseoff": 1,
+     "old:APGD_DLR@fixed_noiseoff": 2,
+     "old:APGDT@fixed_noiseoff": 10,
+     "old:PGD100@backbone_noiseoff": 1,
+     "old:PGD100_target0@backbone_noiseoff": 2,
+     "old:APGD@backbone_noiseoff": 1,
+     "APGDT_EOT5": 1,
+     "APGDT_R3@backbone": 2,
+     "APGDT_R3@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 11.86,
+     "APGDT_R3@backbone": 15.7,
+     "APGDT_R3@fixeddiff": 9.45,
+     "APGD_CE_R3@backbone": 13.59,
+     "APGD_CE_R3@fixeddiff": 9.92,
+     "APGD_DLR@fixeddiff": 48.03,
+     "PGD200_ALPHA0_EOT_R5": 95.77,
+     "PGD_MARGIN_EOT": 20.18
+    }
+   },
+   "None:noiseoff": {
+    "RA_old": 7.249999999999999,
+    "RA_merged": 6.630000000000001,
+    "RA_new_only": 6.84,
+    "drop_pp": 0.6199999999999983,
+    "RA_merged_class0": 42.3,
+    "RA_merged_other": 2.666666666666667,
+    "RA_old_class0": 44.5,
+    "wins": {
+     "old:paper_PGD": 237,
+     "old:paper_APGD": 165,
+     "old:PGD100_EOT10": 18,
+     "old:PGD100@fixed_noiseoff": 4,
+     "old:PGD100_target0@fixed_noiseoff": 2,
+     "old:APGD@fixed_noiseoff": 10,
+     "old:APGD_DLR@fixed_noiseoff": 3,
+     "old:APGDT@fixed_noiseoff": 13,
+     "APGDT_R3@backbone": 2,
+     "APGDT_R3@fixeddiff": 3
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 13.350000000000001,
+     "APGDT_R3@fixeddiff": 8.04,
+     "APGD_CE_R3@backbone": 13.0,
+     "APGD_CE_R3@fixeddiff": 9.74,
+     "APGD_DLR@fixeddiff": 48.010000000000005
+    }
+   },
+   "None:fixeddiff": {
+    "RA_old": 6.800000000000001,
+    "RA_merged": 6.6000000000000005,
+    "RA_new_only": 6.800000000000001,
+    "drop_pp": 0.20000000000000018,
+    "RA_merged_class0": 42.0,
+    "RA_merged_other": 2.666666666666667,
+    "RA_old_class0": 42.0,
+    "wins": {
+     "old:PGD100": 418,
+     "old:PGD100_target0": 3,
+     "old:APGD": 14,
+     "old:APGD_DLR": 3,
+     "old:APGDT": 16,
+     "old:PGD100_target0@backbone_noiseoff": 1,
+     "old:APGD@backbone_noiseoff": 1,
+     "APGDT_R3@backbone": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 8.0,
+     "APGDT_R3@backbone": 13.4,
+     "APGD_CE_R3": 9.6,
+     "APGD_CE_R3@backbone": 13.0,
+     "APGD_DLR": 48.0
+    }
+   },
+   "None:backbone": {
+    "RA_old": 2.8000000000000003,
+    "RA_merged": 2.6,
+    "RA_new_only": 2.6,
+    "drop_pp": 0.20000000000000018,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 2.888888888888889,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 408,
+     "old:PGD100_target0": 2,
+     "old:APGD": 14,
+     "old:APGD_DLR": 1,
+     "old:APGDT": 1,
+     "APGDT_R3": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 3.0,
+     "APGD_CE_R3": 3.0
+    }
+   },
+   "Linear:deployed": {
+    "RA_old": 4.55,
+    "RA_merged": 4.3,
+    "RA_new_only": 4.68,
+    "drop_pp": 0.2500000000000002,
+    "RA_merged_class0": 17.699999999999996,
+    "RA_merged_other": 2.811111111111111,
+    "RA_old_class0": 18.799999999999997,
+    "wins": {
+     "old:paper_PGD": 151,
+     "old:paper_APGD": 210,
+     "old:PGD100_EOT10": 30,
+     "old:APGD_EOT10": 27,
+     "old:PGD100@fixed_noiseoff": 5,
+     "old:APGD@fixed_noiseoff": 3,
+     "old:APGDT@fixed_noiseoff": 42,
+     "old:APGD@backbone_noiseoff": 1,
+     "old:APGDT@backbone_noiseoff": 3,
+     "APGDT_R3@backbone": 1,
+     "APGD_CE_R3@backbone": 2,
+     "APGD_DLR@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 8.06,
+     "APGDT_R3@backbone": 13.140000000000002,
+     "APGDT_R3@fixeddiff": 8.730000000000002,
+     "APGD_CE_R3@backbone": 12.3,
+     "APGD_CE_R3@fixeddiff": 19.39,
+     "APGD_DLR@fixeddiff": 72.12,
+     "PGD200_ALPHA0_EOT_R5": 98.39,
+     "PGD_MARGIN_EOT": 61.0
+    }
+   },
+   "Linear:noiseoff": {
+    "RA_old": 4.0,
+    "RA_merged": 3.5999999999999996,
+    "RA_new_only": 5.6000000000000005,
+    "drop_pp": 0.40000000000000036,
+    "RA_merged_class0": 16.0,
+    "RA_merged_other": 2.2222222222222223,
+    "RA_old_class0": 18.0,
+    "wins": {
+     "old:paper_PGD": 175,
+     "old:paper_APGD": 187,
+     "old:PGD100_EOT10": 26,
+     "old:PGD100@fixed_noiseoff": 8,
+     "old:APGD@fixed_noiseoff": 29,
+     "old:APGDT@fixed_noiseoff": 49,
+     "APGDT_R3@backbone": 1,
+     "APGD_DLR@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 11.0,
+     "APGDT_R3@fixeddiff": 6.370000000000001,
+     "APGD_CE_R3@backbone": 11.799999999999999,
+     "APGD_CE_R3@fixeddiff": 18.830000000000002,
+     "APGD_DLR@fixeddiff": 71.6
+    }
+   },
+   "Linear:fixeddiff": {
+    "RA_old": 4.0,
+    "RA_merged": 3.5999999999999996,
+    "RA_new_only": 5.6000000000000005,
+    "drop_pp": 0.40000000000000036,
+    "RA_merged_class0": 16.0,
+    "RA_merged_other": 2.2222222222222223,
+    "RA_old_class0": 18.0,
+    "wins": {
+     "old:PGD100": 364,
+     "old:APGD": 59,
+     "old:APGDT": 51,
+     "APGDT_R3@backbone": 1,
+     "APGD_DLR": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 6.4,
+     "APGDT_R3@backbone": 11.0,
+     "APGD_CE_R3": 18.8,
+     "APGD_CE_R3@backbone": 11.799999999999999,
+     "APGD_DLR": 71.6
+    }
+   },
+   "Linear:backbone": {
+    "RA_old": 2.1999999999999997,
+    "RA_merged": 2.0,
+    "RA_new_only": 2.0,
+    "drop_pp": 0.19999999999999984,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 2.2222222222222223,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 419,
+     "old:PGD100_target0": 1,
+     "old:APGD": 13,
+     "old:APGD_DLR": 2,
+     "old:APGDT": 4,
+     "APGDT_R3": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 2.0,
+     "APGD_CE_R3": 2.8000000000000003
+    }
+   },
+   "Star:deployed": {
+    "RA_old": 7.109999999999999,
+    "RA_merged": 6.4,
+    "RA_new_only": 6.430000000000001,
+    "drop_pp": 0.7099999999999995,
+    "RA_merged_class0": 0.4,
+    "RA_merged_other": 7.0666666666666655,
+    "RA_old_class0": 2.7,
+    "wins": {
+     "old:paper_PGD": 166,
+     "old:paper_APGD": 200,
+     "old:PGD100_EOT10": 34,
+     "old:PGD100_target0_EOT10": 4,
+     "old:PGD100_alpha_EOT10": 1,
+     "old:APGD_EOT10": 17,
+     "old:APGD_DLR_EOT10": 3,
+     "old:PGD100@fixed_noiseoff": 1,
+     "old:APGD@fixed_noiseoff": 3,
+     "old:APGD_DLR@fixed_noiseoff": 5,
+     "old:APGDT@fixed_noiseoff": 14,
+     "old:PGD100@backbone_noiseoff": 2,
+     "old:APGD@backbone_noiseoff": 4,
+     "old:APGD_DLR@backbone_noiseoff": 1,
+     "APGDT_R3@backbone": 2,
+     "APGDT_R3@fixeddiff": 3,
+     "APGD_CE_R3@backbone": 3,
+     "APGD_CE_R3@fixeddiff": 2
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 12.18,
+     "APGDT_R3@backbone": 17.57,
+     "APGDT_R3@fixeddiff": 9.049999999999999,
+     "APGD_CE_R3@backbone": 10.45,
+     "APGD_CE_R3@fixeddiff": 8.569999999999999,
+     "APGD_DLR@fixeddiff": 69.41,
+     "PGD200_ALPHA0_EOT_R5": 93.4,
+     "PGD_MARGIN_EOT": 33.529999999999994
+    }
+   },
+   "Star:noiseoff": {
+    "RA_old": 7.46,
+    "RA_merged": 5.61,
+    "RA_new_only": 5.61,
+    "drop_pp": 1.8499999999999996,
+    "RA_merged_class0": 0.1,
+    "RA_merged_other": 6.222222222222222,
+    "RA_old_class0": 14.000000000000002,
+    "wins": {
+     "old:paper_PGD": 192,
+     "old:paper_APGD": 183,
+     "old:PGD100_EOT10": 26,
+     "old:PGD100@fixed_noiseoff": 5,
+     "old:PGD100_target0@fixed_noiseoff": 2,
+     "old:APGD@fixed_noiseoff": 26,
+     "old:APGD_DLR@fixed_noiseoff": 9,
+     "old:APGDT@fixed_noiseoff": 13,
+     "APGDT_R3@backbone": 1,
+     "APGDT_R3@fixeddiff": 7,
+     "APGD_CE_R3@backbone": 1,
+     "APGD_CE_R3@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 16.150000000000002,
+     "APGDT_R3@fixeddiff": 7.31,
+     "APGD_CE_R3@backbone": 9.61,
+     "APGD_CE_R3@fixeddiff": 7.790000000000001,
+     "APGD_DLR@fixeddiff": 69.28999999999999
+    }
+   },
+   "Star:fixeddiff": {
+    "RA_old": 6.2,
+    "RA_merged": 5.6000000000000005,
+    "RA_new_only": 5.6000000000000005,
+    "drop_pp": 0.5999999999999999,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 6.222222222222222,
+    "RA_old_class0": 2.0,
+    "wins": {
+     "old:PGD100": 400,
+     "old:PGD100_target0": 3,
+     "old:PGD100_alpha": 2,
+     "old:APGD": 29,
+     "old:APGD_DLR": 9,
+     "old:APGDT": 14,
+     "old:PGD100@backbone_noiseoff": 3,
+     "old:PGD100_target0@backbone_noiseoff": 1,
+     "old:APGD@backbone_noiseoff": 2,
+     "APGDT_R3": 2,
+     "APGD_CE_R3@backbone": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 7.199999999999999,
+     "APGDT_R3@backbone": 16.400000000000002,
+     "APGD_CE_R3": 7.6,
+     "APGD_CE_R3@backbone": 9.6,
+     "APGD_DLR": 69.19999999999999
+    }
+   },
+   "Star:backbone": {
+    "RA_old": 7.000000000000001,
+    "RA_merged": 6.2,
+    "RA_new_only": 6.2,
+    "drop_pp": 0.8000000000000007,
+    "RA_merged_class0": 0.0,
+    "RA_merged_other": 6.888888888888889,
+    "RA_old_class0": 0.0,
+    "wins": {
+     "old:PGD100": 431,
+     "old:APGD": 11,
+     "old:APGD_DLR": 2,
+     "old:APGDT": 1,
+     "APGDT_R3": 3,
+     "APGD_CE_R3": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 6.800000000000001,
+     "APGD_CE_R3": 6.4
+    }
+   },
+   "Full:deployed": {
+    "RA_old": 5.44,
+    "RA_merged": 5.18,
+    "RA_new_only": 5.2700000000000005,
+    "drop_pp": 0.2600000000000005,
+    "RA_merged_class0": 20.700000000000003,
+    "RA_merged_other": 3.4555555555555553,
+    "RA_old_class0": 22.0,
+    "wins": {
+     "old:paper_PGD": 154,
+     "old:paper_APGD": 216,
+     "old:PGD100_EOT10": 26,
+     "old:PGD100_alpha_EOT10": 22,
+     "old:APGD_EOT10": 23,
+     "old:PGD100_alpha@fixed_noiseoff": 2,
+     "old:APGD@fixed_noiseoff": 2,
+     "old:APGDT@fixed_noiseoff": 17,
+     "old:APGD@backbone_noiseoff": 1,
+     "old:APGDT@backbone_noiseoff": 4,
+     "APGDT_R3@backbone": 1,
+     "APGDT_R3@fixeddiff": 1,
+     "APGD_CE_R3@backbone": 1,
+     "APGD_CE_R3@fixeddiff": 1
+    },
+    "new_attacks": [
+     "APGDT_EOT5",
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff",
+     "PGD200_ALPHA0_EOT_R5",
+     "PGD_MARGIN_EOT"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_EOT5": 9.53,
+     "APGDT_R3@backbone": 8.84,
+     "APGDT_R3@fixeddiff": 9.16,
+     "APGD_CE_R3@backbone": 6.430000000000001,
+     "APGD_CE_R3@fixeddiff": 14.17,
+     "APGD_DLR@fixeddiff": 74.24000000000001,
+     "PGD200_ALPHA0_EOT_R5": 92.82999999999998,
+     "PGD_MARGIN_EOT": 28.120000000000005
+    }
+   },
+   "Full:noiseoff": {
+    "RA_old": 5.2,
+    "RA_merged": 4.6,
+    "RA_new_only": 4.6,
+    "drop_pp": 0.5999999999999999,
+    "RA_merged_class0": 18.0,
+    "RA_merged_other": 3.111111111111111,
+    "RA_old_class0": 20.0,
+    "wins": {
+     "old:paper_PGD": 173,
+     "old:paper_APGD": 206,
+     "old:PGD100_EOT10": 25,
+     "old:PGD100@fixed_noiseoff": 1,
+     "old:PGD100_alpha@fixed_noiseoff": 21,
+     "old:APGD@fixed_noiseoff": 20,
+     "old:APGDT@fixed_noiseoff": 22,
+     "APGDT_R3@backbone": 2,
+     "APGD_CE_R3@backbone": 1
+    },
+    "new_attacks": [
+     "APGDT_R3@backbone",
+     "APGDT_R3@fixeddiff",
+     "APGD_CE_R3@backbone",
+     "APGD_CE_R3@fixeddiff",
+     "APGD_DLR@fixeddiff"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3@backbone": 5.63,
+     "APGDT_R3@fixeddiff": 5.3100000000000005,
+     "APGD_CE_R3@backbone": 5.2,
+     "APGD_CE_R3@fixeddiff": 13.4,
+     "APGD_DLR@fixeddiff": 74.0
+    }
+   },
+   "Full:fixeddiff": {
+    "RA_old": 5.0,
+    "RA_merged": 4.6,
+    "RA_new_only": 4.6,
+    "drop_pp": 0.40000000000000036,
+    "RA_merged_class0": 18.0,
+    "RA_merged_other": 3.111111111111111,
+    "RA_old_class0": 20.0,
+    "wins": {
+     "old:PGD100": 398,
+     "old:PGD100_target0": 1,
+     "old:PGD100_alpha": 21,
+     "old:APGD": 25,
+     "old:APGDT": 23,
+     "old:APGD@backbone_noiseoff": 1,
+     "APGDT_R3": 1,
+     "APGD_CE_R3@backbone": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGDT_R3@backbone",
+     "APGD_CE_R3",
+     "APGD_CE_R3@backbone",
+     "APGD_DLR"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 5.2,
+     "APGDT_R3@backbone": 5.6000000000000005,
+     "APGD_CE_R3": 13.4,
+     "APGD_CE_R3@backbone": 5.2,
+     "APGD_DLR": 74.0
+    }
+   },
+   "Full:backbone": {
+    "RA_old": 5.2,
+    "RA_merged": 4.6,
+    "RA_new_only": 4.6,
+    "drop_pp": 0.5999999999999999,
+    "RA_merged_class0": 18.0,
+    "RA_merged_other": 3.111111111111111,
+    "RA_old_class0": 22.0,
+    "wins": {
+     "old:PGD100": 403,
+     "old:PGD100_target0": 1,
+     "old:APGD": 59,
+     "old:APGD_DLR": 1,
+     "old:APGDT": 4,
+     "APGDT_R3": 2,
+     "APGD_CE_R3": 1
+    },
+    "new_attacks": [
+     "APGDT_R3",
+     "APGD_CE_R3"
+    ],
+    "per_attack_new_RA": {
+     "APGDT_R3": 5.2,
+     "APGD_CE_R3": 4.8
+    }
+   }
+  },
+  "decomposition": {
+   "None:total": [
+    3.8899999999999997,
+    1.3397500000000002,
+    6.459999999999999
+   ],
+   "Linear:total": [
+    1.3,
+    -0.89,
+    3.51
+   ],
+   "Star:total": [
+    3.4000000000000004,
+    1.11,
+    5.75
+   ],
+   "Full:total": [
+    2.1799999999999997,
+    0.05999999999999996,
+    4.35
+   ],
+   "mean:total": [
+    2.6925,
+    0.9449375,
+    4.455
+   ],
+   "None:(i) backbone": [
+    -0.4,
+    -2.4,
+    1.6
+   ],
+   "Linear:(i) backbone": [
+    -1.0,
+    -2.8000000000000003,
+    0.8
+   ],
+   "Star:(i) backbone": [
+    3.2,
+    0.8,
+    5.6000000000000005
+   ],
+   "Full:(i) backbone": [
+    1.6,
+    -0.6,
+    3.8
+   ],
+   "mean:(i) backbone": [
+    0.8500000000000001,
+    -0.8,
+    2.55
+   ],
+   "None:(ii) fusion, fixed": [
+    4.0,
+    2.4,
+    5.800000000000001
+   ],
+   "Linear:(ii) fusion, fixed": [
+    1.6,
+    0.6,
+    2.8000000000000003
+   ],
+   "Star:(ii) fusion, fixed": [
+    -0.6,
+    -1.4000000000000001,
+    0.0
+   ],
+   "Full:(ii) fusion, fixed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean:(ii) fusion, fixed": [
+    1.25,
+    0.65,
+    1.9
+   ],
+   "None:(iii) random projection": [
+    0.030000000000000002,
+    0.0,
+    0.08
+   ],
+   "Linear:(iii) random projection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Star:(iii) random projection": [
+    0.01,
+    0.0,
+    0.030000000000000002
+   ],
+   "Full:(iii) random projection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean:(iii) random projection": [
+    0.01,
+    0.0,
+    0.022500000000000003
+   ],
+   "None:(iv) input noise": [
+    0.25999999999999995,
+    -0.3402499999999998,
+    0.9399999999999998
+   ],
+   "Linear:(iv) input noise": [
+    0.7000000000000001,
+    0.19,
+    1.3402499999999966
+   ],
+   "Star:(iv) input noise": [
+    0.79,
+    0.26,
+    1.44
+   ],
+   "Full:(iv) input noise": [
+    0.58,
+    0.13999999999999999,
+    1.15
+   ],
+   "mean:(iv) input noise": [
+    0.5824999999999999,
+    0.3075,
+    0.8825
+   ]
+  }
+ }
+}

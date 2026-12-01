@@ -1,0 +1,50 @@
+{
+ "criteria": {
+  "CIFAR10": {
+   "delegation_gap_below_10_all_seeds": true,
+   "gaps": [
+    -9.566666682561234,
+    -6.0111125310262,
+    -5.033332109451294
+   ],
+   "RA_noninferiority_lower_bound_gt_minus3": false,
+   "RA_diff": [
+    -1.2166666666666632,
+    -4.743333333333332,
+    2.446833333333328
+   ],
+   "complete": true
+  },
+  "OrganAMNIST": {
+   "delegation_gap_below_10_all_seeds": true,
+   "gaps": [
+    7.334182262420654,
+    -0.5994915962219238,
+    7.015307545661926
+   ],
+   "RA_noninferiority_lower_bound_gt_minus3": false,
+   "RA_diff": [
+    0.3933333333333344,
+    -3.0400833333333424,
+    3.893416666666664
+   ],
+   "complete": true
+  },
+  "MNIST": {
+   "delegation_gap_below_10_all_seeds": true,
+   "gaps": [
+    0.39860341284010303,
+    -0.9965095255110015,
+    -0.6726443767547607
+   ],
+   "RA_noninferiority_lower_bound_gt_minus3": false,
+   "RA_diff": [
+    -4.07,
+    -8.333333333333332,
+    -0.37333333333333385
+   ],
+   "complete": true
+  }
+ },
+ "pass": false
+}

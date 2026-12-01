@@ -1,0 +1,36 @@
+E0  PROVENANCE OF THE RELEASED CHECKPOINTS
+Clean accuracy (%) of each released checkpoint on the full test set, on the seeded balanced subset, over
+random class-balanced subsets (the paper's unseeded procedure), and the range attainable on ANY balanced
+subset (exact bounds from the per-class error counts; majority prediction for randomized models).
+A reported value outside the attainable range cannot have been measured with this checkpoint on a
+class-balanced subset of the test set. Comparisons allow for rounding to two decimals. The attainable
+range uses majority predictions and is not comparable with pass-averaged accuracies of randomized
+models (marked n/a). For CIFAR-10 the balanced subset is the full test set, so all ranges have zero width.
+
+CIFAR10 (balanced subset: 1000 per class)
+  model    reported    full  bal.s0      subsets 95%       attainable in range  in 95%
+  CNN         79.70   79.69   79.69   [79.69, 79.69]   [79.69, 79.69]    False   False
+  DNN         48.30   48.30   48.30   [48.30, 48.30]   [48.30, 48.30]     True    True
+  None        77.61   77.61   77.61   [77.61, 77.61]   [77.55, 77.55]      n/a    True
+  Linear      75.27   75.26   75.26   [75.26, 75.26]   [75.01, 75.01]      n/a   False
+  Star        79.53   79.82   79.82   [79.82, 79.82]   [79.67, 79.67]      n/a   False
+  Full        79.59   79.39   79.39   [79.39, 79.39]   [79.07, 79.07]      n/a   False
+
+OrganAMNIST (balanced subset: 784 per class)
+  model    reported    full  bal.s0      subsets 95%       attainable in range  in 95%
+  CNN         89.20   89.03   88.91   [88.66, 89.46]   [77.39, 96.81]     True    True
+  DNN         63.89   63.23   64.41   [63.21, 64.38]   [39.99, 84.72]     True    True
+  None        84.31   86.15   83.91   [83.30, 84.11]   [71.17, 93.59]      n/a   False
+  Linear      87.94   86.71   85.45   [84.85, 85.64]   [72.47, 94.45]      n/a   False
+  Star        86.08   85.99   84.94   [84.69, 85.51]   [71.45, 95.86]      n/a   False
+  Full        85.85   84.90   84.77   [84.18, 85.06]   [68.63, 96.49]      n/a   False
+
+MNIST (balanced subset: 892 per class)
+  model    reported    full  bal.s0      subsets 95%       attainable in range  in 95%
+  CNN         99.15   97.89   97.95   [97.83, 98.03]   [97.63, 99.87]     True   False
+  DNN         97.09   97.63   97.68   [97.51, 97.70]   [97.34, 99.66]    False   False
+  None        98.21   98.08   98.12   [97.97, 98.14]   [97.84, 99.65]      n/a   False
+  Linear      98.88   99.04   99.12   [98.98, 99.10]   [98.92, 99.93]      n/a   False
+  Star        98.65   98.67   98.70   [98.58, 98.71]   [98.50, 99.90]      n/a    True
+  Full        99.06   99.11   99.15   [99.04, 99.15]   [98.98, 99.82]      n/a    True
+
