@@ -1,0 +1,13 @@
+arm idx mean sd n
+cnn 0 12.00 1.56 5
+cnn_noise 1 16.64 1.54 5
+qshield 2 17.18 0.90 5
+qshield_nonoise 3 13.12 1.94 3
+qshield_constprior 4 18.55 2.20 3
+qshield_uniform 5 15.45 1.33 3
+qshield_globalalpha 6 16.41 1.43 3
+qshield_none 7 16.93 0.81 3
+qshield_star 8 18.14 0.35 3
+qshield_full 9 21.28 2.41 3
+qshield_noiseless 10 18.59 0.19 3
+qshield_strongnoise 11 19.88 1.32 3
