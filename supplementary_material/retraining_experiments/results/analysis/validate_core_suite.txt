@@ -1,0 +1,29 @@
+VALIDATION OF THE REDUCED ATTACK SUITES AGAINST THE 22-ATTACK WORST CASE OF THE ADAPTIVE EVALUATION
+Worst-case robust accuracy (%, selection value) of the released checkpoints on the same 500 images.
+gap = suite - full (>= 0; small values mean the suite reaches the worst case of the adaptive evaluation).
+
+CIFAR10
+  model                       full    core    gap   sweep    gap
+  CNN                        16.00   16.00   0.00   16.00   0.00
+  QS-None-stochastic         20.49   20.50   0.01   20.97   0.48
+  QS-Linear-stochastic       24.83   24.96   0.13   25.25   0.42
+  QS-Star-stochastic         23.38   23.38   0.00   23.58   0.20
+  QS-Full-stochastic         24.04   24.05   0.01   24.23   0.19
+
+OrganAMNIST
+  model                       full    core    gap   sweep    gap
+  CNN                        24.60   24.60   0.00   24.60   0.00
+  QS-None-stochastic         25.20   25.20   0.00   25.36   0.16
+  QS-Linear-stochastic       25.95   25.95   0.00   26.15   0.20
+  QS-Star-stochastic         33.40   33.40   0.00   33.40   0.00
+  QS-Full-stochastic         28.14   28.14   0.00   28.15   0.01
+
+MNIST
+  model                       full    core    gap   sweep    gap
+  CNN                         3.40    3.40   0.00    3.40   0.00
+  QS-None-stochastic          7.00    7.00   0.00    7.39   0.39
+  QS-Linear-stochastic        4.55    4.55   0.00    4.57   0.02
+  QS-Star-stochastic          7.11    7.11   0.00    7.16   0.05
+  QS-Full-stochastic          5.44    5.44   0.00    5.44   0.00
+
+Largest gap: core 0.13 pp, sweep 0.48 pp.

@@ -1,0 +1,253 @@
+E1/E2/E3/E6  MODELS TRAINED FROM SCRATCH (core suite, paper budgets, 500 attack-set images)
+CA: clean accuracy on the full balanced test set (pass-averaged). RA: per-sample worst-case robust accuracy
+(selection value) of a view: deployed (as trained), backbone (ResNet-18 alone), fixed (deterministic
+hybrid, fixed projection, no noise), noiseoff (input noise switched off at inference).
+Values: mean +- SD over seeds [n seeds]. Comparisons: paired-by-seed mean with t-based 95% CI, exact
+sign-flip p (smallest attainable value 2/2^n), and a two-level (images x seeds) bootstrap 95% CI.
+
+==============================================================================================================
+CIFAR10
+==============================================================================================================
+  arm                           CA_deployed        RA_deployed        RA_backbone           RA_fixed        RA_noiseoff RA_class0_deployed  RA_other_deployed CA_class0_backbone alpha_below_half_class0
+  cnn [5]                       79.22+-0.44        12.00+-1.56                  -                  -                  -        11.20+-7.29        12.09+-1.62                  -                  -
+  cnn_noise [5]                 79.69+-0.27        16.64+-1.54                  -                  -        13.68+-1.80        23.26+-7.28        15.90+-2.37                  -                  -
+  cnn_at [1]                    79.10+-0.00        59.00+-0.00                  -                  -                  -        68.00+-0.00        58.00+-0.00                  -                  -
+  qshield [5]                   79.18+-1.23        17.18+-0.90        14.20+-1.76        14.32+-0.90        14.19+-1.15        18.46+-3.81        17.04+-1.21       17.28+-38.03       65.20+-36.89
+  qshield_nonoise [3]           78.42+-0.65        13.12+-1.94        13.40+-2.03        13.27+-2.00                  -         8.17+-7.52        13.67+-1.35       22.20+-34.54       58.33+-45.35
+  qshield_constprior [3]        79.10+-0.82        18.55+-2.20        15.60+-2.43        15.53+-2.02                  -        16.33+-5.42        18.79+-2.04       27.90+-48.32       49.00+-40.45
+  qshield_uniform [3]           79.07+-1.23        15.45+-1.33        12.53+-1.67        12.53+-1.67                  -        16.00+-8.40        15.39+-2.24        82.07+-7.07         0.00+-0.00
+  qshield_globalalpha [3]        78.77+-0.61        16.41+-1.43        13.07+-1.36        13.47+-1.68                  -        16.67+-7.19        16.39+-1.05        79.47+-5.34         0.00+-0.00
+  qshield_at [1]                77.09+-0.00        58.12+-0.00        58.00+-0.00        57.80+-0.00                  -        66.00+-0.00        57.24+-0.00        82.50+-0.00         0.00+-0.00
+  qshield_none [3]              79.42+-0.65        16.93+-0.81        13.40+-1.78        13.93+-0.70                  -        28.07+-3.80        15.69+-1.15       20.20+-20.56        88.67+-2.52
+  qshield_star [3]              79.74+-0.98        18.14+-0.35        15.13+-0.61        15.87+-0.50                  -        18.60+-3.32        18.09+-0.52         1.43+-2.40        83.67+-3.51
+  qshield_full [3]              77.17+-4.01        21.28+-2.41        19.13+-3.24        19.00+-3.30                  -        14.93+-1.86        21.99+-2.87       48.80+-43.05       28.67+-47.93
+  qshield_noiseless [3]         78.75+-0.84        18.59+-0.19        15.53+-0.31        15.67+-0.46                  -        20.47+-4.80        18.38+-0.73       17.70+-27.10        78.67+-6.66
+  qshield_strongnoise [3]        79.86+-0.80        19.88+-1.32        16.53+-1.30        17.20+-1.06                  -        25.03+-3.48        19.30+-1.76       35.33+-43.99       58.33+-50.64
+
+  Seed SD versus mean image-bootstrap SE of RA_deployed (if SD >> SE, single-seed comparisons mostly reflect training variability):
+    cnn                    seed SD 1.56 pp, image SE 1.45 pp
+    cnn_noise              seed SD 1.54 pp, image SE 1.62 pp
+    cnn_at                 seed SD 0.00 pp, image SE 2.20 pp
+    qshield                seed SD 0.90 pp, image SE 1.64 pp
+    qshield_nonoise        seed SD 1.94 pp, image SE 1.50 pp
+    qshield_constprior     seed SD 2.20 pp, image SE 1.70 pp
+    qshield_uniform        seed SD 1.33 pp, image SE 1.57 pp
+    qshield_globalalpha    seed SD 1.43 pp, image SE 1.61 pp
+    qshield_at             seed SD 0.00 pp, image SE 2.20 pp
+    qshield_none           seed SD 0.81 pp, image SE 1.63 pp
+    qshield_star           seed SD 0.35 pp, image SE 1.69 pp
+    qshield_full           seed SD 2.41 pp, image SE 1.79 pp
+    qshield_noiseless      seed SD 0.19 pp, image SE 1.70 pp
+    qshield_strongnoise    seed SD 1.32 pp, image SE 1.74 pp
+
+  comparison                                           paired mean [t 95% CI] sign-flip p          2-level bootstrap   seeds
+  E1 total gain                                          +5.18 [+2.24, +8.11]       0.062       +5.18 [+2.91, +7.50] 5/5/5
+     ... excluding class 0                               +4.95 [+1.88, +8.01]       0.062       +4.95 [+2.46, +7.45] 5/5/5
+  E1 backbone effect (term i)                            +2.20 [-1.79, +6.19]       0.312       +2.20 [-0.32, +4.76] 5/5/5
+     ... excluding class 0                               +3.24 [-0.64, +7.13]       0.125       +3.24 [+0.58, +6.04] 5/5/5
+  E2 noise-only control                                  +4.64 [+2.40, +6.88]       0.062       +4.64 [+2.16, +7.19] 5/5/5
+     ... excluding class 0                               +3.82 [+1.00, +6.63]       0.062       +3.82 [+0.95, +6.73] 5/5/5
+  E2 QShield vs noise-only                               +0.54 [-1.49, +2.57]       0.438       +0.54 [-1.78, +2.90] 5/5/5
+     ... excluding class 0                               +1.13 [-1.47, +3.74]       0.312       +1.13 [-1.80, +3.91] 5/5/5
+  E2 QShield backbone vs noise-only backbone             +0.52 [-2.41, +3.45]       0.750       +0.52 [-2.24, +3.40] 5/5/5
+     ... excluding class 0                               +2.22 [-0.43, +4.88]       0.125       +2.22 [-0.80, +5.38] 5/5/5
+  E2 effect of input noise within QShield               +4.37 [-2.80, +11.55]       0.250       +4.05 [+1.19, +6.85] 3/5/3
+     ... excluding class 0                              +3.97 [-2.20, +10.13]       0.250       +3.36 [+0.62, +6.00] 3/5/3
+  E2 fusion without noise vs CNN                         +1.06 [-0.60, +2.71]       0.250       +1.12 [-1.80, +4.13] 3/3/5
+     ... excluding class 0                               +1.45 [-1.40, +4.30]       0.250       +1.59 [-1.13, +4.43] 3/3/5
+  E2 random vs constant prior                            -1.05 [-8.98, +6.88]       0.750       -1.37 [-4.35, +1.80] 3/5/3
+     ... excluding class 0                               -1.15 [-8.80, +6.50]       0.500       -1.76 [-4.77, +1.39] 3/5/3
+  E2 class-0 prior vs uniform prior                      +2.04 [+1.17, +2.91]       0.250       +1.72 [-0.81, +4.21] 3/5/3
+     ... excluding class 0                               +2.25 [-0.49, +4.98]       0.250       +1.64 [-1.43, +4.71] 3/5/3
+  E2 input-dependent vs global alpha                     +1.08 [-4.36, +6.52]       0.750       +0.76 [-1.84, +3.37] 3/5/3
+     ... excluding class 0                               +1.26 [-2.42, +4.93]       0.500       +0.65 [-1.96, +3.24] 3/5/3
+  E3 adversarial training vs QShield                                        -           -    +41.82 [+37.81, +45.87] 1/1/5
+     ... excluding class 0                                                  -           -    +40.96 [+36.68, +45.38] 1/1/5
+  E3 adversarial training vs CNN                                            -           -    +47.00 [+42.64, +51.28] 1/1/5
+     ... excluding class 0                                                  -           -    +45.91 [+41.33, +50.49] 1/1/5
+  E3 QShield + AT vs AT                                                     -           -       -0.88 [-4.33, +2.48] 1/1/1
+     ... excluding class 0                                                  -           -       -0.76 [-4.24, +2.73] 1/1/1
+  E6 None vs Linear                                      -0.57 [-5.00, +3.86]       0.750       -0.25 [-2.66, +2.12] 3/3/5
+     ... excluding class 0                               -1.95 [-7.59, +3.70]       0.500       -1.34 [-4.01, +1.27] 3/3/5
+  E6 Star vs Linear                                      +0.64 [-1.03, +2.32]       0.500       +0.96 [-1.32, +3.31] 3/3/5
+     ... excluding class 0                               +0.45 [-2.53, +3.43]       1.000       +1.05 [-1.38, +3.52] 3/3/5
+  E6 Full vs Linear                                      +3.78 [-1.46, +9.03]       0.250       +4.10 [+0.84, +7.26] 3/3/5
+     ... excluding class 0                              +4.34 [-2.74, +11.43]       0.250       +4.95 [+1.33, +8.52] 3/3/5
+  E8 configured vs noiseless circuit                     -1.09 [-3.36, +1.17]       0.250       -1.41 [-3.73, +0.91] 3/5/3
+     ... excluding class 0                               -0.74 [-2.05, +0.57]       0.250       -1.35 [-3.96, +1.20] 3/5/3
+  E8 strong vs configured circuit noise                  +2.38 [-0.30, +5.06]       0.250       +2.70 [+0.06, +5.36] 3/3/5
+     ... excluding class 0                               +1.66 [-0.57, +3.90]       0.250       +2.27 [-0.68, +5.12] 3/3/5
+  (18 comparisons, unadjusted; seeds column: paired/A/B)
+  E6 one-way ANOVA of RA_deployed over topologies (seeds as replicates): F = 7.84, p = 0.006
+
+  Released checkpoints (follow-up worst case) versus the retrained distribution of the same arm:
+    released CNN     RA  16.00  vs cnn 12.00 +- 1.56 (z = +2.57)
+    released QS-Linear RA  24.83  vs qshield 17.18 +- 0.90 (z = +8.50)
+    released QS-None RA  20.49  vs qshield_none 16.93 +- 0.81 (z = +4.41)
+    released QS-Star RA  23.38  vs qshield_star 18.14 +- 0.35 (z = +14.83)
+    released QS-Full RA  24.04  vs qshield_full 21.28 +- 2.41 (z = +1.15)
+
+==============================================================================================================
+OrganAMNIST
+==============================================================================================================
+  arm                           CA_deployed        RA_deployed        RA_backbone           RA_fixed        RA_noiseoff RA_class0_deployed  RA_other_deployed CA_class0_backbone alpha_below_half_class0
+  cnn [5]                       87.50+-4.44        26.60+-4.18                  -                  -                  -         1.74+-1.82        29.12+-4.47                  -                  -
+  cnn_noise [5]                 88.70+-1.31        29.52+-2.63                  -                  -        28.88+-2.79         0.87+-1.19        32.43+-2.90                  -                  -
+  cnn_at [1]                    89.41+-0.00        68.60+-0.00                  -                  -                  -        69.57+-0.00        68.50+-0.00                  -                  -
+  qshield [5]                   90.44+-0.74        30.77+-1.16        29.60+-0.62        29.76+-1.18        29.65+-1.27         6.37+-5.37        33.24+-0.76       18.62+-36.46        91.21+-4.60
+  qshield_nonoise [3]           89.37+-0.74        29.17+-2.19        28.87+-2.70        29.53+-1.97                  -        11.34+-9.01        30.97+-3.11         0.00+-0.00        86.45+-2.77
+  qshield_constprior [3]        87.45+-5.12        32.88+-3.60        31.07+-2.42        31.53+-2.91                  -         7.03+-7.30        35.50+-3.24       35.93+-39.63       58.24+-24.30
+  qshield_uniform [3]           90.72+-0.53        36.06+-1.83        34.87+-1.86        34.80+-1.97                  -         6.38+-8.93        39.07+-1.90        91.37+-2.66         0.37+-0.63
+  qshield_globalalpha [3]        87.64+-1.26        27.59+-4.04        27.87+-4.16        26.93+-3.60                  -         0.72+-1.26        30.32+-4.57       66.37+-14.67         0.00+-0.00
+  qshield_at [1]                90.18+-0.00        71.55+-0.00        65.00+-0.00        71.40+-0.00                  -        77.72+-0.00        70.93+-0.00         0.00+-0.00        90.11+-0.00
+  qshield_none [3]              89.79+-0.29        30.87+-2.56        30.07+-3.11        30.07+-2.20                  -         4.35+-2.42        33.56+-3.06         2.55+-3.98        82.78+-3.17
+  qshield_star [3]              87.75+-2.91        30.30+-2.48        29.27+-1.47        29.33+-2.02                  -        15.04+-9.48        31.85+-3.68       19.56+-33.88       81.68+-14.51
+  qshield_full [3]              89.61+-1.09        31.13+-4.31        30.07+-4.15        30.40+-4.52                  -        10.98+-2.66        33.17+-4.92         0.38+-0.66        84.98+-7.72
+  qshield_noiseless [3]         88.94+-2.41        31.03+-5.72        30.07+-5.10        30.33+-5.32                  -         6.67+-4.81        33.50+-6.25         3.19+-5.52        82.42+-6.59
+  qshield_strongnoise [3]        87.09+-4.23        32.29+-5.46        31.33+-5.11        32.07+-4.76                  -         4.06+-1.93        35.15+-5.82       45.37+-46.33       51.65+-19.25
+
+  Seed SD versus mean image-bootstrap SE of RA_deployed (if SD >> SE, single-seed comparisons mostly reflect training variability):
+    cnn                    seed SD 4.18 pp, image SE 1.97 pp
+    cnn_noise              seed SD 2.63 pp, image SE 2.02 pp
+    cnn_at                 seed SD 0.00 pp, image SE 2.08 pp
+    qshield                seed SD 1.16 pp, image SE 2.04 pp
+    qshield_nonoise        seed SD 2.19 pp, image SE 2.03 pp
+    qshield_constprior     seed SD 3.60 pp, image SE 2.08 pp
+    qshield_uniform        seed SD 1.83 pp, image SE 2.12 pp
+    qshield_globalalpha    seed SD 4.04 pp, image SE 1.97 pp
+    qshield_at             seed SD 0.00 pp, image SE 2.01 pp
+    qshield_none           seed SD 2.56 pp, image SE 2.04 pp
+    qshield_star           seed SD 2.48 pp, image SE 2.03 pp
+    qshield_full           seed SD 4.31 pp, image SE 2.04 pp
+    qshield_noiseless      seed SD 5.72 pp, image SE 2.04 pp
+    qshield_strongnoise    seed SD 5.46 pp, image SE 2.06 pp
+
+  comparison                                           paired mean [t 95% CI] sign-flip p          2-level bootstrap   seeds
+  E1 total gain                                         +4.17 [-2.15, +10.49]       0.125       +4.17 [+0.39, +8.39] 5/5/5
+     ... excluding class 0                              +4.12 [-2.14, +10.38]       0.125       +4.12 [+0.06, +8.67] 5/5/5
+  E1 backbone effect (term i)                            +3.00 [-2.70, +8.70]       0.250       +3.00 [-0.80, +7.12] 5/5/5
+     ... excluding class 0                               +3.44 [-2.71, +9.58]       0.250       +3.44 [-0.57, +7.97] 5/5/5
+  E2 noise-only control                                  +2.92 [-4.09, +9.93]       0.312       +2.92 [-1.42, +7.45] 5/5/5
+     ... excluding class 0                              +3.31 [-4.38, +10.99]       0.250       +3.31 [-1.30, +8.20] 5/5/5
+  E2 QShield vs noise-only                               +1.25 [-1.02, +3.51]       0.188       +1.25 [-1.80, +4.32] 5/5/5
+     ... excluding class 0                               +0.81 [-2.08, +3.71]       0.625       +0.81 [-2.43, +4.02] 5/5/5
+  E2 QShield backbone vs noise-only backbone             +0.72 [-2.21, +3.65]       0.625       +0.72 [-2.36, +3.80] 5/5/5
+     ... excluding class 0                               +0.84 [-2.40, +4.08]       0.625       +0.84 [-2.56, +4.19] 5/5/5
+  E2 effect of input noise within QShield               +1.93 [-6.72, +10.59]       0.500       +1.60 [-1.81, +4.84] 3/5/3
+     ... excluding class 0                              +2.44 [-7.43, +12.30]       0.500       +2.27 [-1.81, +6.08] 3/5/3
+  E2 fusion without noise vs CNN                        +3.37 [-5.64, +12.37]       0.500       +2.57 [-1.71, +7.33] 3/3/5
+     ... excluding class 0                              +2.78 [-4.54, +10.10]       0.500       +1.85 [-3.11, +7.36] 3/3/5
+  E2 random vs constant prior                            -1.78 [-7.15, +3.60]       0.500       -2.11 [-6.48, +2.23] 3/5/3
+     ... excluding class 0                               -2.09 [-7.82, +3.65]       0.500       -2.26 [-6.56, +1.98] 3/5/3
+  E2 class-0 prior vs uniform prior                     -4.96 [-12.99, +3.07]       0.250       -5.29 [-8.24, -2.20] 3/5/3
+     ... excluding class 0                              -5.66 [-12.47, +1.16]       0.250       -5.83 [-9.00, -2.78] 3/5/3
+  E2 input-dependent vs global alpha                    +3.51 [-6.69, +13.70]       0.500       +3.17 [-1.07, +7.85] 3/5/3
+     ... excluding class 0                              +3.09 [-7.72, +13.91]       0.500       +2.92 [-1.81, +7.99] 3/5/3
+  E3 adversarial training vs QShield                                        -           -    +37.83 [+33.90, +41.78] 1/1/5
+     ... excluding class 0                                                  -           -    +35.26 [+31.27, +39.22] 1/1/5
+  E3 adversarial training vs CNN                                            -           -    +42.00 [+37.00, +47.24] 1/1/5
+     ... excluding class 0                                                  -           -    +39.38 [+34.05, +44.89] 1/1/5
+  E3 QShield + AT vs AT                                                     -           -       +2.95 [+0.14, +5.72] 1/1/1
+     ... excluding class 0                                                  -           -       +2.42 [-0.43, +5.34] 1/1/1
+  E6 None vs Linear                                      -0.23 [-7.37, +6.91]       1.000       +0.10 [-3.43, +3.61] 3/3/5
+     ... excluding class 0                               +0.15 [-7.28, +7.57]       1.000       +0.32 [-3.50, +4.17] 3/3/5
+  E6 Star vs Linear                                      -0.80 [-5.16, +3.56]       0.750       -0.47 [-4.19, +2.97] 3/3/5
+     ... excluding class 0                               -1.56 [-9.64, +6.51]       0.750       -1.39 [-5.93, +2.67] 3/3/5
+  E6 Full vs Linear                                    +0.03 [-10.29, +10.35]       1.000       +0.36 [-4.46, +4.81] 3/3/5
+     ... excluding class 0                             -0.24 [-12.38, +11.90]       0.750       -0.07 [-5.48, +4.93] 3/3/5
+  E8 configured vs noiseless circuit                   +0.07 [-12.34, +12.48]       1.000       -0.26 [-5.30, +5.91] 3/5/3
+     ... excluding class 0                             -0.09 [-14.53, +14.35]       1.000       -0.26 [-5.78, +6.48] 3/5/3
+  E8 strong vs configured circuit noise                +1.19 [-15.83, +18.20]       0.750       +1.52 [-4.13, +7.04] 3/3/5
+     ... excluding class 0                             +1.74 [-14.87, +18.34]       0.750       +1.91 [-4.08, +7.72] 3/3/5
+  (18 comparisons, unadjusted; seeds column: paired/A/B)
+  E6 one-way ANOVA of RA_deployed over topologies (seeds as replicates): F = 0.05, p = 0.983
+
+  Released checkpoints (follow-up worst case) versus the retrained distribution of the same arm:
+    released CNN     RA  24.60  vs cnn 26.60 +- 4.18 (z = -0.48)
+    released QS-Linear RA  25.95  vs qshield 30.77 +- 1.16 (z = -4.16)
+    released QS-None RA  25.20  vs qshield_none 30.87 +- 2.56 (z = -2.22)
+    released QS-Star RA  33.40  vs qshield_star 30.30 +- 2.48 (z = +1.25)
+    released QS-Full RA  28.14  vs qshield_full 31.13 +- 4.31 (z = -0.69)
+
+==============================================================================================================
+MNIST
+==============================================================================================================
+  arm                           CA_deployed        RA_deployed        RA_backbone           RA_fixed        RA_noiseoff RA_class0_deployed  RA_other_deployed CA_class0_backbone alpha_below_half_class0
+  cnn [5]                       99.05+-0.14         2.80+-1.83                  -                  -                  -         2.40+-3.29         2.84+-2.19                  -                  -
+  cnn_noise [5]                 99.00+-0.22         3.99+-1.00                  -                  -         3.48+-0.81         1.54+-2.48         4.26+-1.07                  -                  -
+  cnn_at [1]                    99.26+-0.00        93.20+-0.00                  -                  -                  -       100.00+-0.00        92.44+-0.00                  -                  -
+  qshield [5]                   99.01+-0.21         6.11+-3.74         4.60+-3.07         6.64+-3.39         5.67+-3.35        11.28+-6.60         5.54+-3.46       12.47+-27.88        98.40+-0.89
+  qshield_nonoise [3]           96.16+-4.40         3.01+-2.27         4.40+-0.72         3.27+-2.53                  -         1.33+-2.31         3.20+-2.42       13.00+-13.48       92.00+-11.27
+  qshield_constprior [3]        99.00+-0.24         4.06+-0.16         3.13+-1.01         3.87+-0.31                  -         9.03+-8.55         3.50+-0.79       16.89+-26.87        99.00+-0.00
+  qshield_uniform [3]           99.01+-0.13         4.32+-1.08         4.00+-0.69         3.80+-0.87                  -         1.17+-2.02         4.67+-1.08        98.65+-0.51         0.00+-0.00
+  qshield_globalalpha [3]        99.11+-0.06         6.82+-1.91         6.60+-1.44         6.47+-1.86                  -         5.73+-5.46         6.94+-2.53        99.59+-0.28         0.00+-0.00
+  qshield_at [1]                99.35+-0.00        94.44+-0.00        94.40+-0.00        94.40+-0.00                  -       100.00+-0.00        93.82+-0.00        99.55+-0.00         0.00+-0.00
+  qshield_none [3]              98.96+-0.19         4.40+-2.30         3.73+-1.62         4.00+-2.23                  -         4.37+-7.56         4.40+-1.83       80.23+-21.75       65.67+-56.87
+  qshield_star [3]              98.77+-0.08         8.22+-6.29         4.93+-3.64         9.20+-5.37                  -       29.33+-28.72         5.88+-3.82       27.43+-47.51        98.67+-0.58
+  qshield_full [3]              98.95+-0.23         7.94+-1.21         6.40+-1.60         7.87+-0.76                  -       26.80+-17.17         5.84+-1.19       33.00+-57.15        98.67+-0.58
+  qshield_noiseless [3]        69.35+-51.40         7.44+-3.16         6.53+-3.31         7.40+-3.36                  -       42.60+-50.69         3.53+-3.37       56.50+-51.25       66.00+-57.16
+  qshield_strongnoise [3]        98.98+-0.06         6.26+-3.51         4.40+-1.78         6.20+-3.42                  -       26.97+-20.61         3.96+-1.61       67.45+-55.70       66.00+-57.16
+
+  Seed SD versus mean image-bootstrap SE of RA_deployed (if SD >> SE, single-seed comparisons mostly reflect training variability):
+    cnn                    seed SD 1.83 pp, image SE 0.71 pp
+    cnn_noise              seed SD 1.00 pp, image SE 0.85 pp
+    cnn_at                 seed SD 0.00 pp, image SE 1.13 pp
+    qshield                seed SD 3.74 pp, image SE 1.00 pp
+    qshield_nonoise        seed SD 2.27 pp, image SE 0.70 pp
+    qshield_constprior     seed SD 0.16 pp, image SE 0.86 pp
+    qshield_uniform        seed SD 1.08 pp, image SE 0.89 pp
+    qshield_globalalpha    seed SD 1.91 pp, image SE 1.10 pp
+    qshield_at             seed SD 0.00 pp, image SE 1.02 pp
+    qshield_none           seed SD 2.30 pp, image SE 0.88 pp
+    qshield_star           seed SD 6.29 pp, image SE 1.14 pp
+    qshield_full           seed SD 1.21 pp, image SE 1.19 pp
+    qshield_noiseless      seed SD 3.16 pp, image SE 1.14 pp
+    qshield_strongnoise    seed SD 3.51 pp, image SE 1.04 pp
+
+  comparison                                           paired mean [t 95% CI] sign-flip p          2-level bootstrap   seeds
+  E1 total gain                                          +3.31 [-2.10, +8.72]       0.188       +3.31 [-0.08, +7.01] 5/5/5
+     ... excluding class 0                               +2.69 [-2.70, +8.08]       0.375       +2.69 [-0.79, +6.25] 5/5/5
+  E1 backbone effect (term i)                            +1.80 [-3.05, +6.65]       0.438       +1.80 [-1.20, +5.04] 5/5/5
+     ... excluding class 0                               +2.27 [-3.19, +7.72]       0.375       +2.27 [-1.16, +5.82] 5/5/5
+  E2 noise-only control                                  +1.19 [-1.39, +3.76]       0.312       +1.19 [-0.89, +3.03] 5/5/5
+     ... excluding class 0                               +1.42 [-1.57, +4.40]       0.312       +1.42 [-1.04, +3.53] 5/5/5
+  E2 QShield vs noise-only                               +2.12 [-3.01, +7.25]       0.375       +2.12 [-0.98, +5.71] 5/5/5
+     ... excluding class 0                               +1.28 [-3.83, +6.38]       0.562       +1.28 [-1.75, +4.66] 5/5/5
+  E2 QShield backbone vs noise-only backbone             +1.12 [-3.14, +5.38]       0.562       +1.12 [-1.44, +4.16] 5/5/5
+     ... excluding class 0                               +1.42 [-3.54, +6.38]       0.562       +1.42 [-1.47, +4.67] 5/5/5
+  E2 effect of input noise within QShield               +5.16 [-8.55, +18.86]       0.250       +3.10 [-0.54, +7.24] 3/5/3
+     ... excluding class 0                              +4.25 [-8.94, +17.44]       0.250       +2.34 [-1.31, +6.35] 3/5/3
+  E2 fusion without noise vs CNN                         -0.19 [-6.82, +6.44]       1.000       +0.21 [-2.71, +2.94] 3/3/5
+     ... excluding class 0                               -0.14 [-8.82, +8.55]       1.000       +0.35 [-2.84, +3.41] 3/3/5
+  E2 random vs constant prior                           +4.11 [-4.54, +12.76]       0.250       +2.05 [-1.03, +5.53] 3/5/3
+     ... excluding class 0                              +3.94 [-2.60, +10.48]       0.250       +2.03 [-0.89, +5.48] 3/5/3
+  E2 class-0 prior vs uniform prior                     +3.85 [-6.94, +14.64]       0.250       +1.79 [-1.43, +5.43] 3/5/3
+     ... excluding class 0                              +2.78 [-7.44, +12.99]       0.500       +0.87 [-2.17, +4.45] 3/5/3
+  E2 input-dependent vs global alpha                   +1.35 [-10.67, +13.36]       0.750       -0.71 [-4.33, +3.13] 3/5/3
+     ... excluding class 0                             +0.50 [-12.02, +13.03]       1.000       -1.41 [-5.34, +2.51] 3/5/3
+  E3 adversarial training vs QShield                                        -           -    +87.09 [+82.90, +90.69] 1/1/5
+     ... excluding class 0                                                  -           -    +86.91 [+82.91, +90.58] 1/1/5
+  E3 adversarial training vs CNN                                            -           -    +90.40 [+87.52, +92.96] 1/1/5
+     ... excluding class 0                                                  -           -    +89.60 [+86.44, +92.58] 1/1/5
+  E3 QShield + AT vs AT                                                     -           -       +1.24 [+0.13, +2.50] 1/1/1
+     ... excluding class 0                                                  -           -       +1.38 [+0.14, +2.76] 1/1/1
+  E6 None vs Linear                                     -3.77 [-12.94, +5.40]       0.250       -1.71 [-5.86, +2.16] 3/3/5
+     ... excluding class 0                               -3.04 [-9.93, +3.84]       0.250       -1.14 [-4.92, +2.26] 3/3/5
+  E6 Star vs Linear                                      +0.06 [-7.32, +7.44]       1.000       +2.11 [-4.05, +9.07] 3/3/5
+     ... excluding class 0                               -1.57 [-3.48, +0.35]       0.250       +0.34 [-4.29, +5.14] 3/3/5
+  E6 Full vs Linear                                      -0.23 [-5.53, +5.07]       1.000       +1.83 [-1.94, +5.26] 3/3/5
+     ... excluding class 0                              -1.60 [-10.30, +7.09]       1.000       +0.31 [-3.18, +3.52] 3/3/5
+  E8 configured vs noiseless circuit                     +0.73 [-3.57, +5.02]       0.500       -1.33 [-5.72, +3.23] 3/5/3
+     ... excluding class 0                             +3.91 [-10.89, +18.71]       0.250       +2.00 [-2.33, +6.49] 3/5/3
+  E8 strong vs configured circuit noise                  -1.90 [-3.28, -0.52]       0.250       +0.15 [-4.40, +4.88] 3/3/5
+     ... excluding class 0                               -3.48 [-7.14, +0.18]       0.250       -1.57 [-5.15, +1.65] 3/3/5
+  (18 comparisons, unadjusted; seeds column: paired/A/B)
+  E6 one-way ANOVA of RA_deployed over topologies (seeds as replicates): F = 0.65, p = 0.600
+
+  Released checkpoints (follow-up worst case) versus the retrained distribution of the same arm:
+    released CNN     RA   3.40  vs cnn 2.80 +- 1.83 (z = +0.33)
+    released QS-Linear RA   4.55  vs qshield 6.11 +- 3.74 (z = -0.42)
+    released QS-None RA   7.00  vs qshield_none 4.40 +- 2.30 (z = +1.13)
+    released QS-Star RA   7.11  vs qshield_star 8.22 +- 6.29 (z = -0.18)
+    released QS-Full RA   5.44  vs qshield_full 7.94 +- 1.21 (z = -2.06)
+

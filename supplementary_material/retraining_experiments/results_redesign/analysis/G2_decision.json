@@ -1,0 +1,10 @@
+{
+ "proceed_to_gate3": false,
+ "primary": [
+  0.30000000000000027,
+  -0.9000000000000008,
+  1.5000000000000013
+ ],
+ "complete": true,
+ "rule": "proceed if the point estimate >= 1.0 pp or the 95% CI lower bound > 0"
+}

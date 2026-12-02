@@ -1,0 +1,20 @@
+{
+  "description": "Core experiments: E0 clean accuracy of the original models, E1 training-seed replication (CNN vs QShield-Linear, 5 seeds), E2 retrained controls (CNN + input noise 5 seeds; QShield without input noise, with a constant prior, with a uniform prior, 3 seeds each), E3 adversarially trained CNN, E4 convergence attacks on the original models. Training-dynamics probes (E7) are logged during training. Order: provenance, seed 0 of every arm, E4, remaining seeds, analysis.",
+  "datasets": ["CIFAR10", "OrganAMNIST", "MNIST"],
+  "provenance": true,
+  "train": {
+    "cnn":                [0, 1, 2, 3, 4],
+    "qshield":            [0, 1, 2, 3, 4],
+    "cnn_noise":          [0, 1, 2, 3, 4],
+    "qshield_nonoise":    [0, 1, 2],
+    "qshield_constprior": [0, 1, 2],
+    "qshield_uniform":    [0, 1, 2],
+    "cnn_at":             [0]
+  },
+  "evaluate_trained": true,
+  "decomposition_arms": ["qshield"],
+  "strengthen_released": {"enabled": true, "include_cnn": true, "topologies": ["None", "Linear", "Star", "Full"]},
+  "eps_sweep": {"enabled": false},
+  "analysis": true,
+  "overrides": {}
+}

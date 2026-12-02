@@ -1,0 +1,112 @@
+E4  CONVERGENCE ATTACKS ON THE ORIGINAL MODELS (merged with the adaptive evaluation)
+RA (%) = per-sample worst-case robust accuracy over the attacked set of the adaptive evaluation.
+old: 22-attack (QShield) / 6-attack (CNN) worst case; new: the E4 attacks alone; merged: both.
+
+====================================================================================================
+CIFAR10
+====================================================================================================
+  model:view              RA_old  RA_new  merged   drop   cls0  other  strongest new attacks (images won)
+  CNN:deployed             16.00   16.00   15.80   0.20  18.00  15.56  APGDT_R3 (1)
+  None:deployed            20.49   20.75   20.32   0.17  27.80  19.49  APGDT_EOT5 (7), APGD_CE_R3@fixeddiff (1), APGD_DLR@fixeddiff (1)
+  None:noiseoff            18.30   18.00   17.96   0.34  24.20  17.27  APGDT_R3@fixeddiff (3), APGDT_R3@backbone (1), APGD_DLR@fixeddiff (1)
+  None:fixeddiff           18.00   17.80   17.80   0.20  24.00  17.11  APGDT_R3 (1)
+  None:backbone            16.60   16.60   16.60   0.00   0.00  18.44  
+  Linear:deployed          24.83   24.85   24.62   0.21  20.80  25.04  APGDT_EOT5 (3), APGDT_R3@fixeddiff (3), APGDT_R3@backbone (2)
+  Linear:noiseoff          22.99   22.60   22.45   0.54  16.50  23.11  APGD_DLR@fixeddiff (2), APGDT_R3@fixeddiff (1), APGD_CE_R3@backbone (1)
+  Linear:fixeddiff         22.80   22.40   22.40   0.40  16.00  23.11  APGDT_R3 (1), APGD_DLR (1)
+  Linear:backbone          22.60   22.60   22.60   0.00   0.00  25.11  
+  Star:deployed            23.38   23.40   23.11   0.27   9.60  24.61  APGDT_EOT5 (10), APGDT_R3@backbone (1), APGD_CE_R3@backbone (1)
+  Star:noiseoff            20.37   20.26   20.08   0.29   6.70  21.57  APGDT_R3@fixeddiff (1), APGD_CE_R3@fixeddiff (1)
+  Star:fixeddiff           20.00   20.20   20.00   0.00   6.00  21.56  
+  Star:backbone            20.00   20.00   20.00   0.00   0.00  22.22  
+  Full:deployed            24.04   24.25   23.83   0.21  25.80  23.61  APGDT_EOT5 (4), APGDT_R3@backbone (1), APGD_CE_R3@fixeddiff (1)
+  Full:noiseoff            21.67   21.57   21.43   0.24  22.00  21.37  APGDT_R3@backbone (1), APGD_CE_R3@fixeddiff (1)
+  Full:fixeddiff           21.40   21.40   21.40   0.00  22.00  21.33  
+  Full:backbone            20.80   20.80   20.80   0.00   0.00  23.11  
+
+  Decomposition of the gain over the CNN with the merged worst case (pp, 95% paired bootstrap CI):
+    total                       +4.5 [+1.3, +7.9] |   +8.8 [+5.3, +12.4] |   +7.3 [+4.1, +10.5] |   +8.0 [+5.0, +11.2] |    +7.2 [+4.6, +9.8]
+    (i) backbone                +0.8 [-2.4, +4.0] |   +6.8 [+3.0, +10.6] |    +4.2 [+0.8, +7.6] |    +5.0 [+1.8, +8.2] |    +4.2 [+1.4, +7.0]
+    (ii) fusion, fixed          +1.2 [-0.4, +3.0] |    -0.2 [-1.8, +1.4] |    +0.0 [-1.0, +1.0] |    +0.6 [-1.0, +2.2] |    +0.4 [-0.5, +1.5]
+    (iii) random projection     +0.2 [+0.0, +0.4] |    +0.1 [+0.0, +0.1] |    +0.1 [+0.0, +0.2] |    +0.0 [+0.0, +0.1] |    +0.1 [+0.0, +0.2]
+    (iv) input noise            +2.4 [+1.4, +3.5] |    +2.2 [+1.2, +3.3] |    +3.0 [+1.8, +4.3] |    +2.4 [+1.4, +3.6] |    +2.5 [+1.9, +3.1]
+                                             None |               Linear |                 Star |                 Full |                 mean
+
+  Diagnostics (RA of single attacks on the deployed model, %):
+    QS-None: APGD-T on the deployed model (EOT) 23.95 vs transferred from the detached fixed surrogate 25.16; margin loss 24.89 vs APGD-DLR 25.82 vs APGD-CE 22.41; class-0 RA old 28.00 -> merged 27.80
+    QS-Linear: APGD-T on the deployed model (EOT) 27.28 vs transferred from the detached fixed surrogate 29.27; margin loss 28.66 vs APGD-DLR 32.11 vs APGD-CE 26.67; class-0 RA old 21.40 -> merged 20.80
+    QS-Star: APGD-T on the deployed model (EOT) 26.75 vs transferred from the detached fixed surrogate 26.91; margin loss 26.43 vs APGD-DLR 31.27 vs APGD-CE 24.86; class-0 RA old 9.70 -> merged 9.60
+    QS-Full: APGD-T on the deployed model (EOT) 27.63 vs transferred from the detached fixed surrogate 28.50; margin loss 28.01 vs APGD-DLR 31.76 vs APGD-CE 25.60; class-0 RA old 26.60 -> merged 25.80
+
+====================================================================================================
+OrganAMNIST
+====================================================================================================
+  model:view              RA_old  RA_new  merged   drop   cls0  other  strongest new attacks (images won)
+  CNN:deployed             24.60   24.40   24.40   0.20   6.52  26.21  APGDT_R3 (1)
+  None:deployed            25.20   25.31   25.16   0.04   0.00  27.71  APGDT_R3@fixeddiff (2), APGDT_R3@backbone (1), APGD_CE_R3@backbone (1)
+  None:noiseoff            24.69   24.39   24.39   0.30   0.00  26.86  APGDT_R3@backbone (1), APGD_CE_R3@fixeddiff (1)
+  None:fixeddiff           24.20   24.20   24.20   0.00   0.00  26.65  
+  None:backbone            25.00   24.60   24.60   0.40   0.00  27.09  APGDT_R3 (2)
+  Linear:deployed          25.95   25.68   25.60   0.35   5.11  27.68  APGDT_EOT5 (3), APGDT_R3@fixeddiff (3), APGDT_R3@backbone (1)
+  Linear:noiseoff          25.08   24.69   24.60   0.48   6.52  26.43  APGDT_R3@backbone (2), APGDT_R3@fixeddiff (1)
+  Linear:fixeddiff         24.80   24.80   24.60   0.20   6.52  26.43  APGDT_R3 (1)
+  Linear:backbone          25.00   24.60   24.60   0.40   0.00  27.09  APGDT_R3 (1), APGD_CE_R3 (1)
+  Star:deployed            33.40   33.25   33.24   0.16   2.17  36.39  APGDT_EOT5 (3), APGDT_R3@backbone (2)
+  Star:noiseoff            33.22   32.59   32.57   0.65   2.17  35.65  APGDT_R3@fixeddiff (2), APGD_CE_R3@backbone (2), APGDT_R3@backbone (1)
+  Star:fixeddiff           32.60   32.60   32.60   0.00   2.17  35.68  
+  Star:backbone            33.00   33.00   33.00   0.00   0.00  36.34  
+  Full:deployed            28.14   28.37   28.02   0.12  17.50  29.09  APGDT_EOT5 (4), APGD_CE_R3@fixeddiff (1)
+  Full:noiseoff            27.44   27.20   27.04   0.40  15.65  28.19  APGDT_R3@backbone (1), APGD_CE_R3@backbone (1)
+  Full:fixeddiff           27.00   27.20   27.00   0.00  15.22  28.19  
+  Full:backbone            25.80   25.80   25.80   0.00   0.00  28.41  
+
+  Decomposition of the gain over the CNN with the merged worst case (pp, 95% paired bootstrap CI):
+    total                       +0.8 [-2.4, +4.0] |    +1.2 [-1.6, +4.0] |   +8.8 [+5.2, +12.6] |    +3.6 [+0.4, +6.8] |    +3.6 [+1.3, +5.9]
+    (i) backbone                +0.2 [-3.0, +3.4] |    +0.2 [-2.6, +3.0] |   +8.6 [+5.0, +12.4] |    +1.4 [-1.6, +4.4] |    +2.6 [+0.3, +5.0]
+    (ii) fusion, fixed          -0.4 [-1.0, +0.0] |    +0.0 [-1.0, +1.0] |    -0.4 [-1.6, +0.6] |    +1.2 [+0.2, +2.4] |    +0.1 [-0.4, +0.7]
+    (iii) random projection     +0.2 [+0.0, +0.5] |    +0.0 [+0.0, +0.0] |    -0.0 [-0.3, +0.3] |    +0.0 [+0.0, +0.1] |    +0.1 [-0.0, +0.2]
+    (iv) input noise            +0.8 [+0.3, +1.4] |    +1.0 [+0.2, +1.9] |    +0.7 [+0.2, +1.2] |    +1.0 [+0.3, +1.8] |    +0.9 [+0.5, +1.2]
+                                             None |               Linear |                 Star |                 Full |                 mean
+
+  Diagnostics (RA of single attacks on the deployed model, %):
+    QS-None: APGD-T on the deployed model (EOT) 28.84 vs transferred from the detached fixed surrogate 28.02; margin loss 28.99 vs APGD-DLR 39.84 vs APGD-CE 26.82; class-0 RA old 0.00 -> merged 0.00
+    QS-Linear: APGD-T on the deployed model (EOT) 29.09 vs transferred from the detached fixed surrogate 27.90; margin loss 46.09 vs APGD-DLR 64.00 vs APGD-CE 35.37; class-0 RA old 6.52 -> merged 5.11
+    QS-Star: APGD-T on the deployed model (EOT) 35.24 vs transferred from the detached fixed surrogate 35.04; margin loss 41.19 vs APGD-DLR 51.74 vs APGD-CE 35.64; class-0 RA old 2.17 -> merged 2.17
+    QS-Full: APGD-T on the deployed model (EOT) 30.38 vs transferred from the detached fixed surrogate 29.17; margin loss 43.74 vs APGD-DLR 54.90 vs APGD-CE 32.84; class-0 RA old 17.93 -> merged 17.50
+
+====================================================================================================
+MNIST
+====================================================================================================
+  model:view              RA_old  RA_new  merged   drop   cls0  other  strongest new attacks (images won)
+  CNN:deployed              3.40    3.00    3.00   0.40   0.00   3.33  APGDT_R3 (2)
+  None:deployed             7.00    7.21    6.89   0.11  40.40   3.17  APGDT_R3@backbone (2), APGDT_EOT5 (1), APGDT_R3@fixeddiff (1)
+  None:noiseoff             7.25    6.84    6.63   0.62  42.30   2.67  APGDT_R3@fixeddiff (3), APGDT_R3@backbone (2)
+  None:fixeddiff            6.80    6.80    6.60   0.20  42.00   2.67  APGDT_R3@backbone (1)
+  None:backbone             2.80    2.60    2.60   0.20   0.00   2.89  APGDT_R3 (1)
+  Linear:deployed           4.55    4.68    4.30   0.25  17.70   2.81  APGD_CE_R3@backbone (2), APGDT_R3@backbone (1), APGD_DLR@fixeddiff (1)
+  Linear:noiseoff           4.00    5.60    3.60   0.40  16.00   2.22  APGDT_R3@backbone (1), APGD_DLR@fixeddiff (1)
+  Linear:fixeddiff          4.00    5.60    3.60   0.40  16.00   2.22  APGDT_R3@backbone (1), APGD_DLR (1)
+  Linear:backbone           2.20    2.00    2.00   0.20   0.00   2.22  APGDT_R3 (1)
+  Star:deployed             7.11    6.43    6.40   0.71   0.40   7.07  APGDT_R3@fixeddiff (3), APGD_CE_R3@backbone (3), APGDT_R3@backbone (2)
+  Star:noiseoff             7.46    5.61    5.61   1.85   0.10   6.22  APGDT_R3@fixeddiff (7), APGDT_R3@backbone (1), APGD_CE_R3@backbone (1)
+  Star:fixeddiff            6.20    5.60    5.60   0.60   0.00   6.22  APGDT_R3 (2), APGD_CE_R3@backbone (1)
+  Star:backbone             7.00    6.20    6.20   0.80   0.00   6.89  APGDT_R3 (3), APGD_CE_R3 (1)
+  Full:deployed             5.44    5.27    5.18   0.26  20.70   3.46  APGDT_R3@backbone (1), APGDT_R3@fixeddiff (1), APGD_CE_R3@backbone (1)
+  Full:noiseoff             5.20    4.60    4.60   0.60  18.00   3.11  APGDT_R3@backbone (2), APGD_CE_R3@backbone (1)
+  Full:fixeddiff            5.00    4.60    4.60   0.40  18.00   3.11  APGDT_R3 (1), APGD_CE_R3@backbone (1)
+  Full:backbone             5.20    4.60    4.60   0.60  18.00   3.11  APGDT_R3 (2), APGD_CE_R3 (1)
+
+  Decomposition of the gain over the CNN with the merged worst case (pp, 95% paired bootstrap CI):
+    total                       +3.9 [+1.3, +6.5] |    +1.3 [-0.9, +3.5] |    +3.4 [+1.1, +5.8] |    +2.2 [+0.1, +4.3] |    +2.7 [+0.9, +4.5]
+    (i) backbone                -0.4 [-2.4, +1.6] |    -1.0 [-2.8, +0.8] |    +3.2 [+0.8, +5.6] |    +1.6 [-0.6, +3.8] |    +0.9 [-0.8, +2.5]
+    (ii) fusion, fixed          +4.0 [+2.4, +5.8] |    +1.6 [+0.6, +2.8] |    -0.6 [-1.4, +0.0] |    +0.0 [+0.0, +0.0] |    +1.2 [+0.7, +1.9]
+    (iii) random projection     +0.0 [+0.0, +0.1] |    +0.0 [+0.0, +0.0] |    +0.0 [+0.0, +0.0] |    +0.0 [+0.0, +0.0] |    +0.0 [+0.0, +0.0]
+    (iv) input noise            +0.3 [-0.3, +0.9] |    +0.7 [+0.2, +1.3] |    +0.8 [+0.3, +1.4] |    +0.6 [+0.1, +1.1] |    +0.6 [+0.3, +0.9]
+                                             None |               Linear |                 Star |                 Full |                 mean
+
+  Diagnostics (RA of single attacks on the deployed model, %):
+    QS-None: APGD-T on the deployed model (EOT) 11.86 vs transferred from the detached fixed surrogate 9.46; margin loss 20.18 vs APGD-DLR 54.01 vs APGD-CE 11.46; class-0 RA old 41.30 -> merged 40.40
+    QS-Linear: APGD-T on the deployed model (EOT) 8.06 vs transferred from the detached fixed surrogate 5.93; margin loss 61.00 vs APGD-DLR 77.08 vs APGD-CE 16.23; class-0 RA old 18.80 -> merged 17.70
+    QS-Star: APGD-T on the deployed model (EOT) 12.18 vs transferred from the detached fixed surrogate 10.67; margin loss 33.53 vs APGD-DLR 73.68 vs APGD-CE 13.60; class-0 RA old 2.70 -> merged 0.40
+    QS-Full: APGD-T on the deployed model (EOT) 9.53 vs transferred from the detached fixed surrogate 8.33; margin loss 28.12 vs APGD-DLR 82.00 vs APGD-CE 14.33; class-0 RA old 22.00 -> merged 20.70
+

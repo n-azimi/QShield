@@ -1,0 +1,27 @@
+REDESIGN GATE 2: QUANTUM VS CLASSICAL HEADS UNDER PGD-AT (CIFAR-10, CIFAR-style ResNet-18)
+RA: per-sample worst case over APGD-CE, APGD-DLR, APGD-T, Square (5,000 queries), and transfers from the
+classical-only view; 1,000 test images. CA: full test set.
+
+================================================================================================================
+CIFAR10
+================================================================================================================
+  arm                                    CA     RA_main_eps8     RA_main_eps2 RA_main_eps8_backbone            gamma    train_seconds
+  g2_cnn_at [3]                 81.23+-0.49      44.93+-0.71      72.70+-0.56                -                -    4074.29+-2.74
+  g2_qhead_at [3]               81.40+-0.27      45.83+-0.21      73.37+-0.46      45.87+-0.23       0.01+-0.01   8195.05+-58.64
+  g2_fourier_at [3]             80.98+-0.13      45.53+-0.35      72.73+-0.64      45.60+-0.36      -0.01+-0.06    4132.63+-6.40
+  g2_mlp_at [3]                 81.41+-0.36      44.97+-0.64      73.57+-0.35      45.03+-0.59      -0.02+-0.03    4117.13+-4.87
+  (RA_<label>_backbone: the classical-only view, gamma = 0, under APGD-CE and APGD-T)
+
+  comparison (A - B, pp)                               two-level bootstrap 95% CI    paired-by-seed t 95% CI   seeds
+  PRIMARY RA qhead - fourier @ main_eps8                     +0.30 [-0.90, +1.50]       +0.30 [-0.13, +0.73] 3/3/3
+  RA qhead - mlp @ main_eps8                                 +0.87 [-0.47, +2.23]       +0.87 [-1.22, +2.95] 3/3/3
+  RA qhead - cnn_at @ main_eps8                              +0.90 [-0.43, +2.23]       +0.90 [-1.38, +3.18] 3/3/3
+  RA fourier - cnn_at @ main_eps8                            +0.60 [-0.73, +1.97]       +0.60 [-2.02, +3.22] 3/3/3
+  RA qhead - fourier @ main_eps2                             +0.63 [-0.73, +2.03]       +0.63 [-2.09, +3.36] 3/3/3
+  RA qhead - mlp @ main_eps2                                 -0.20 [-1.43, +1.03]       -0.20 [-1.58, +1.18] 3/3/3
+  RA qhead - cnn_at @ main_eps2                              +0.67 [-0.67, +2.00]       +0.67 [+0.15, +1.18] 3/3/3
+  RA fourier - cnn_at @ main_eps2                            +0.03 [-1.40, +1.47]       +0.03 [-2.88, +2.94] 3/3/3
+  clean acc (attack set) qhead - cnn_at                      -0.07 [-1.33, +1.20]       -0.07 [-1.86, +1.73] 3/3/3
+  clean acc (attack set) qhead - fourier                     +0.53 [-0.53, +1.60]       +0.53 [-0.34, +1.41] 3/3/3
+
+  Decision rule: primary difference +0.30 [-0.90, +1.50]; complete: True; proceed to gate 3: False

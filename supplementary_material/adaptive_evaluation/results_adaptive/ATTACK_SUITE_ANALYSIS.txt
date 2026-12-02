@@ -1,0 +1,24 @@
+CUMULATIVE WORST-CASE ROBUST ACCURACY (%) AS ATTACKS ARE ADDED (same 500 images per dataset)
+Stages: 10-step APGD | + PGD (10, 100 steps) | + APGD-CE, APGD-DLR | + Square | + targeted, fusion | + transfer
+
+MNIST
+  CNN                      11.80    8.40    5.00    5.00    3.40    3.40
+  QS-None-stochastic       18.68   12.99   10.46   10.46   10.46    7.00
+  QS-Linear-stochastic     25.34   20.03   14.49   14.49   14.49    4.55
+  QS-Star-stochastic       24.55   17.13   12.40   12.40   12.19    7.11
+  QS-Full-stochastic       24.15   18.85   14.05   14.05    9.31    5.44
+
+OrganAMNIST
+  CNN                      27.20   27.00   25.00   25.00   24.60   24.60
+  QS-None-stochastic       28.81   27.48   25.64   25.64   25.64   25.20
+  QS-Linear-stochastic     37.57   35.07   33.19   33.19   33.19   25.95
+  QS-Star-stochastic       39.00   37.51   34.46   34.46   34.46   33.40
+  QS-Full-stochastic       37.22   33.36   31.80   31.80   31.79   28.14
+
+CIFAR10
+  CNN                      20.20   19.40   16.60   16.60   16.00   16.00
+  QS-None-stochastic       27.20   23.25   21.36   21.36   21.30   20.49
+  QS-Linear-stochastic     29.67   26.34   24.94   24.94   24.93   24.83
+  QS-Star-stochastic       28.60   25.52   23.95   23.95   23.93   23.38
+  QS-Full-stochastic       28.74   25.99   24.62   24.62   24.55   24.04
+

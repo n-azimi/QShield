@@ -1,0 +1,128 @@
+{
+ "CIFAR10": {
+  "CNN": {
+   "full": 16.0,
+   "core": 16.0,
+   "sweep": 16.0,
+   "gap_core": 0.0,
+   "gap_sweep": 0.0,
+   "n_clean_passes": 1
+  },
+  "QS-None-stochastic": {
+   "full": 20.49,
+   "core": 20.5,
+   "sweep": 20.97,
+   "gap_core": 0.010000000000001563,
+   "gap_sweep": 0.4800000000000004,
+   "n_clean_passes": 20
+  },
+  "QS-Linear-stochastic": {
+   "full": 24.830000000000002,
+   "core": 24.959999999999997,
+   "sweep": 25.25,
+   "gap_core": 0.12999999999999545,
+   "gap_sweep": 0.41999999999999815,
+   "n_clean_passes": 20
+  },
+  "QS-Star-stochastic": {
+   "full": 23.380000000000003,
+   "core": 23.380000000000003,
+   "sweep": 23.580000000000002,
+   "gap_core": 0.0,
+   "gap_sweep": 0.1999999999999993,
+   "n_clean_passes": 20
+  },
+  "QS-Full-stochastic": {
+   "full": 24.04,
+   "core": 24.05,
+   "sweep": 24.23,
+   "gap_core": 0.010000000000001563,
+   "gap_sweep": 0.19000000000000128,
+   "n_clean_passes": 20
+  }
+ },
+ "OrganAMNIST": {
+  "CNN": {
+   "full": 24.6,
+   "core": 24.6,
+   "sweep": 24.6,
+   "gap_core": 0.0,
+   "gap_sweep": 0.0,
+   "n_clean_passes": 1
+  },
+  "QS-None-stochastic": {
+   "full": 25.2,
+   "core": 25.2,
+   "sweep": 25.36,
+   "gap_core": 0.0,
+   "gap_sweep": 0.16000000000000014,
+   "n_clean_passes": 20
+  },
+  "QS-Linear-stochastic": {
+   "full": 25.95,
+   "core": 25.95,
+   "sweep": 26.150000000000002,
+   "gap_core": 0.0,
+   "gap_sweep": 0.20000000000000284,
+   "n_clean_passes": 20
+  },
+  "QS-Star-stochastic": {
+   "full": 33.4,
+   "core": 33.4,
+   "sweep": 33.4,
+   "gap_core": 0.0,
+   "gap_sweep": 0.0,
+   "n_clean_passes": 20
+  },
+  "QS-Full-stochastic": {
+   "full": 28.139999999999997,
+   "core": 28.139999999999997,
+   "sweep": 28.15,
+   "gap_core": 0.0,
+   "gap_sweep": 0.010000000000001563,
+   "n_clean_passes": 20
+  }
+ },
+ "MNIST": {
+  "CNN": {
+   "full": 3.4000000000000004,
+   "core": 3.4000000000000004,
+   "sweep": 3.4000000000000004,
+   "gap_core": 0.0,
+   "gap_sweep": 0.0,
+   "n_clean_passes": 1
+  },
+  "QS-None-stochastic": {
+   "full": 7.000000000000001,
+   "core": 7.000000000000001,
+   "sweep": 7.390000000000001,
+   "gap_core": 0.0,
+   "gap_sweep": 0.3899999999999997,
+   "n_clean_passes": 20
+  },
+  "QS-Linear-stochastic": {
+   "full": 4.55,
+   "core": 4.55,
+   "sweep": 4.569999999999999,
+   "gap_core": 0.0,
+   "gap_sweep": 0.019999999999999574,
+   "n_clean_passes": 20
+  },
+  "QS-Star-stochastic": {
+   "full": 7.109999999999999,
+   "core": 7.109999999999999,
+   "sweep": 7.16,
+   "gap_core": 0.0,
+   "gap_sweep": 0.05000000000000071,
+   "n_clean_passes": 20
+  },
+  "QS-Full-stochastic": {
+   "full": 5.44,
+   "core": 5.44,
+   "sweep": 5.44,
+   "gap_core": 0.0,
+   "gap_sweep": 0.0,
+   "n_clean_passes": 20
+  }
+ }
+}

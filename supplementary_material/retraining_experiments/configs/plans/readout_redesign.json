@@ -1,0 +1,37 @@
+{
+  "description": "Readout-bias redesign (gate 1 of preregistration/redesign_plan.md): the class-0 fix on the original architecture and protocol; core suite at the primary budgets; seeds 0-2, paired with the core-plan models in results/.",
+  "datasets": [
+    "CIFAR10",
+    "OrganAMNIST",
+    "MNIST"
+  ],
+  "provenance": false,
+  "train": {
+    "g1_fix": [
+      0,
+      1,
+      2
+    ],
+    "g1_resid_probs": [
+      0,
+      1,
+      2
+    ],
+    "g1_gate_pauli": [
+      0,
+      1,
+      2
+    ]
+  },
+  "evaluate_trained": true,
+  "analysis": true,
+  "analysis_module": "redesign",
+  "gate": 1,
+  "reference_results_dir": "results",
+  "overrides": {
+    "paths": {
+      "results_dir": "results_redesign",
+      "data_cache_dir": "results/_cache/data"
+    }
+  }
+}
