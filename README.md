@@ -1,4 +1,4 @@
-# QShield: Analysis-Guided Robustness Auditing of Hybrid Quantum–Classical Neural Networks
+# QShield: Coherence-Blind Circuits and the Adversarial Robustness of Hybrid Quantum–Classical Networks
 
 > **Formerly titled:** *QShield: Securing Neural Networks Against Adversarial Attacks using Quantum Circuits*
 
